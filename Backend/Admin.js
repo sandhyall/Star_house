@@ -10,8 +10,8 @@ const seedAdmin = async () => {
     await mongoose.connect(process.env.MONGO_URI);
     console.log("MongoDB connected");
 
-    const email = "info@asliyarecruitment.com";
-    const password = "asliya2018";
+    const email = "info@starhouserecruitments.com";
+    const password = "Star2062";
 
     const existingAdmin = await Admin.findOne({ email });
 

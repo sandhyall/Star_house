@@ -3,30 +3,26 @@ import { Shield, Award, ThumbsUp, Globe, Building2 } from "lucide-react";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 
-
 const TRUST_BADGES = [
-  { icon: Shield,   label: "100% Verified Partners"    },
-  { icon: Award,    label: "Ministry Approved Supply"  }, 
-  { icon: ThumbsUp, label: "98% Client Retention Rate"  },
-  { icon: Globe,    label: "28+ Source Countries"      }, 
+  { icon: Shield, label: "100% Verified Partners" },
+  { icon: Award, label: "Ministry Approved Supply" },
+  { icon: ThumbsUp, label: "98% Client Retention Rate" },
+  { icon: Globe, label: "28+ Source Countries" },
 ];
 
 const ACCENT_COLORS = [
-  "#154895", "#1e5cbf", "#c9902a", "#1a7a5c",
+  "#154895", "#1e5cbf", "#c9a227", "#1a7a5c",
   "#6b2f9e", "#2271b3", "#c0392b", "#0e9b7a",
 ];
 
 export default function ClientsSection({ clients = [] }) {
   return (
     <section className="relative py-16 md:py-24 lg:py-28 bg-[#f3f5fb] overflow-hidden">
-
-   
+      {/* Background radial overlays */}
       <div className="pointer-events-none absolute -top-36 -right-36 w-[300px] h-[300px] md:w-[500px] md:h-[500px] rounded-full bg-[radial-gradient(circle,rgba(21,72,149,0.05)_0%,transparent_70%)]" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 w-[250px] h-[250px] md:w-[380px] md:h-[380px] rounded-full bg-[radial-gradient(circle,rgba(201,144,42,0.06)_0%,transparent_70%)]" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 w-[250px] h-[250px] md:w-[380px] md:h-[380px] rounded-full bg-[radial-gradient(circle,rgba(201,162,39,0.07)_0%,transparent_70%)]" />
 
       <Container className="relative z-10 px-4 sm:px-6 lg:px-8">
-
-      
         <SectionHeading
           tag="Our Clients"
           title={
@@ -47,7 +43,7 @@ export default function ClientsSection({ clients = [] }) {
           className="flex items-center gap-4 max-w-[200px] mx-auto mt-6 mb-10"
         >
           <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#154895]/25 to-transparent" />
-          <div className="w-1.5 h-1.5 rounded-full bg-brand-secondary flex-shrink-0" />
+          <div className="w-1.5 h-1.5 rounded-full bg-[#c9a227] flex-shrink-0" />
           <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#154895]/25 to-transparent" />
         </motion.div>
 
@@ -76,7 +72,7 @@ export default function ClientsSection({ clients = [] }) {
           ))}
         </motion.div>
 
-        {/* Client logo grid (Perfect responsive spacing) */}
+        {/* Client logo grid */}
         {clients.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-3 sm:gap-4">
             {clients.map((client, i) => (
@@ -87,7 +83,7 @@ export default function ClientsSection({ clients = [] }) {
           <div className="text-center py-8 text-gray-400 text-sm">No client data available.</div>
         )}
 
-        {/* Footer note - Corrected Timeline to 2018 & Placements to 300+ Clients */}
+        {/* Footer note */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -98,11 +94,11 @@ export default function ClientsSection({ clients = [] }) {
           <div className="inline-flex items-center gap-2 sm:gap-2.5 bg-white border border-[#154895]/10 rounded-2xl sm:rounded-full px-4 sm:px-6 py-3 shadow-sm text-[12px] sm:text-[13px] text-[#5a6a8a] flex-wrap justify-center text-center max-w-[640px] sm:max-w-none">
             <Building2 size={14} strokeWidth={1.8} className="text-[#154895] flex-shrink-0" />
             <span className="leading-relaxed">
-              And <strong className="text-[#154895] font-bold">300+ corporate clients</strong> across multiple strategic sectors in Qatar
+              And <strong className="text-[#154895] font-bold">300+ corporate clients</strong> across multiple strategic sectors in Kuwait
             </span>
-            <span className="hidden sm:inline w-1 h-1 rounded-full bg-brand-secondary flex-shrink-0" />
+            <span className="hidden sm:inline w-1 h-1 rounded-full bg-[#c9a227] flex-shrink-0" />
             <span className="w-full sm:w-auto mt-1 sm:mt-0">
-              Established in <strong className="text-[#154895] font-bold">Doha, Since 2018</strong>
+              Established in <strong className="text-[#154895] font-bold">Kuwait City, Since 2018</strong>
             </span>
           </div>
         </motion.div>
@@ -112,10 +108,9 @@ export default function ClientsSection({ clients = [] }) {
   );
 }
 
-// Optimized ClientCard component
+// ClientCard component
 function ClientCard({ client, index }) {
   const accentColor = ACCENT_COLORS[index % ACCENT_COLORS.length];
-  const gradientColor = client.color || "linear-gradient(135deg, #154895, #0d3270)";
 
   return (
     <motion.div
@@ -126,60 +121,32 @@ function ClientCard({ client, index }) {
       whileHover={{ y: -4 }}
       className="group relative bg-white border border-[#154895]/8 rounded-xl p-4 sm:p-5 flex flex-col items-center justify-center gap-3 cursor-default overflow-hidden min-h-[130px] w-full shadow-[0_1px_3px_rgba(13,43,110,0.03)] hover:shadow-[0_10px_28px_rgba(13,43,110,0.1)] hover:border-[#154895]/15 transition-all duration-300"
     >
-      {/* Top accent bar - reveals on hover */}
+      {/* Top accent bar */}
       <span
         className="absolute top-0 left-0 right-0 h-[3px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{ background: accentColor }}
       />
 
-      {/* Logo abbreviation wrapper */}
-  {/* <div className="relative flex-shrink-0">
-  <motion.div
-  className="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] flex items-center justify-center text-white text-[12px] sm:text-[13px] font-black tracking-wide shadow-md overflow-hidden"
-    // style={{ background: gradientColor }}
-    whileHover={{ scale: 1.08, rotate: -3 }}
-    transition={{ type: "spring", stiffness: 400, damping: 15 }}
-  >
-    {client.logo ? (
-      <img
-        src={client.logo}
-        alt={client.name || client.abbr}
-        className="w-full h-full object-contain p-1.5"
-        onError={(e) => {
-          e.currentTarget.style.display = "none";
-          e.currentTarget.nextSibling.style.display = "flex";
-        }}
-      />
-    ) : null}
-    <span
-      style={{ display: client.logo ? "none" : "flex" }}
-      className="w-full h-full items-center justify-center"
-    >
-      {client.abbr || "CORP"}
-    </span>
-  </motion.div>
-</div> */}
-<motion.div
-  className="flex-shrink-0"
-  whileHover={{ scale: 1.08 }}
-  transition={{ type: "spring", stiffness: 400, damping: 15 }}
->
-  {client.logo ? (
-    <img
-      src={client.logo}
-      alt={client.name || client.abbr}
-      className="w-24 h-24 sm:w-28 sm:h-28 object-contain"
-      onError={(e) => {
-        e.currentTarget.style.display = "none";
-        e.currentTarget.nextSibling.style.display = "flex";
-      }}
-    />
-  ) : (
-    <span className="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 font-black text-[12px] sm:text-[13px]">
-      {client.abbr || "CORP"}
-    </span>
-  )}
-</motion.div>
+      <motion.div
+        className="flex-shrink-0"
+        whileHover={{ scale: 1.08 }}
+        transition={{ type: "spring", stiffness: 400, damping: 15 }}
+      >
+        {client.logo ? (
+          <img
+            src={client.logo}
+            alt={client.name || client.abbr || "Client Logo"}
+            className="w-24 h-24 sm:w-28 sm:h-28 object-contain"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        ) : (
+          <span className="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 font-black text-[12px] sm:text-[13px] text-[#154895] uppercase">
+            {client.abbr || "CORP"}
+          </span>
+        )}
+      </motion.div>
 
       {/* Company Name & Tag details */}
       <div className="text-center w-full min-w-0 flex flex-col items-center gap-0.5">

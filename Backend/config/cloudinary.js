@@ -4,10 +4,13 @@ import cloudinary from "cloudinary";
 import multer from "multer";
 import fs from "fs";
 
+import "dotenv/config"; 
+
 cloudinary.v2.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
+  secure: true,
 });
 
 // Multer stores file temporarily in local server
@@ -49,4 +52,5 @@ export const uploadToCloudinary = async (filePath, folder = "asliya") => {
   return result;
 };
 
-export default cloudinary;
+export const cloudinaryV2 = cloudinary.v2; 
+export default cloudinary

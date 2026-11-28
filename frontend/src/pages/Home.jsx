@@ -22,14 +22,15 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <TrustedCompanies />
-        <StatsSection />
         <AboutPreviewSection />
+        {/* <TrustedCompanies /> */}
+        <StatsSection />
+        {/* <AboutPreviewSection /> */}
         <ServicesSection />
         <RecruitmentProcessSection />
         <GlobalNetworkTeaser/>
         <IndustriesSection industries={industriesData} />
-        <ClientsSection clients={clientsData} />
+        {/* <ClientsSection clients={clientsData} /> */}
         <TestimonialsSection testimonials={testimonialsData} />
         <WhyChooseUsSection />
         <CTASection />

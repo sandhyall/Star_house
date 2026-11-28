@@ -87,7 +87,7 @@ const baseTemplate = (title, bodyHtml) => `
           <tr>
             <td style="background:#f8fafc;padding:20px 32px;border-top:1px solid #e5e7eb;">
               <p style="margin:0;color:#9ca3af;font-size:12px;text-align:center;">
-                &copy; ${new Date().getFullYear()} Asliya Manpower Supply &middot; Recruitment Management System
+                &copy; ${new Date().getFullYear()} Star House Manpower Supply &middot; Recruitment Management System
               </p>
               <p style="margin:6px 0 0;color:#9ca3af;font-size:11px;text-align:center;">
                 This is an automated notification. Please do not reply to this email.

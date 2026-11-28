@@ -273,7 +273,7 @@ export const testimonialsData = [
     designation: "General Manager",
     company: "Al Misnad Services",
     review:
-      "Asliya Manpower Supply has consistently demonstrated the ability to manage high-volume recruitment campaigns and mobilize workers from various African and Asian countries within demanding timeframes.",
+      "Star House has consistently demonstrated the ability to manage high-volume recruitment campaigns and mobilize workers from various African and Asian countries within demanding timeframes.",
     rating: 5,
   },
   {
@@ -281,7 +281,7 @@ export const testimonialsData = [
     designation: "General Manager",
     company: "Draieh Contracting",
     review:
-      "Asliya Manpower Supply continues to support our current projects, and we look forward to maintaining our ongoing business relationship with them.",
+      "Star House continues to support our current projects, and we look forward to maintaining our ongoing business relationship with them.",
     rating: 5,
   },
   {
@@ -289,7 +289,7 @@ export const testimonialsData = [
     designation: "Manager",
     company: "BUTEC Qatar",
     review:
-      "We are happy to work with Asliya Manpower Supply and confidently recommend their services to any organization requiring bulk manpower recruitment.",
+      "We are happy to work with Star House and confidently recommend their services to any organization requiring bulk manpower recruitment.",
     rating: 5,
   },
   {

@@ -1,624 +1,1182 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+// // // import { motion, AnimatePresence, useInView } from "framer-motion";
+// // // import { useRef, useState } from "react";
+// // // import { useNavigate } from "react-router-dom";
+// // // import {
+// // //   MapPin,
+// // //   Home,
+// // //   Clock,
+// // //   Globe,
+// // //   Megaphone,
+// // //   Search,
+// // //   ChevronDown,
+// // //   ArrowUpRight,
+// // //   CircleDot,
+// // //   Phone,
+// // // } from "lucide-react";
+
+// // // // ─── Data ────────────────────────────────────────────────────────────────────
+
+// // // const STATS = [
+// // //   { value: "7+", label: "Years operating" },
+// // //   { value: "20K+", label: "Candidates placed" },
+// // //   { value: "28+", label: "Source countries" },
+// // //   { value: "98%", label: "Client retention" },
+// // // ];
+
+// // // // Terminal A — services that move people within Kuwait
+// // // // Terminal B — services that bring people into Kuwait from abroad
+// // // const ROUTES = [
+// // //   {
+// // //     terminal: "A",
+// // //     code: "SH-01",
+// // //     icon: MapPin,
+// // //     title: "Local Recruitment",
+// // //     coverage: "Within Kuwait",
+// // //     tagline: "Talent already in-market, ready to start",
+// // //     description:
+// // //       "Placements drawn from Kuwait's local labour market for roles that need someone in the seat fast. We keep a pre-screened pool on standby rather than starting each search cold.",
+// // //     features: ["Pre-screened local candidate pool", "Shortlist within 72 hours", "Immediate onboarding"],
+// // //   },
+// // //   {
+// // //     terminal: "A",
+// // //     code: "SH-02",
+// // //     icon: Home,
+// // //     title: "Domestic Recruitment",
+// // //     coverage: "Home & facility staff",
+// // //     tagline: "Household and facility roles, vetted first",
+// // //     description:
+// // //       "Housemaids, nannies, drivers, cooks and caregivers, each background-checked and reference-verified before they're introduced to a household or facility.",
+// // //     features: ["Housemaids, nannies & babysitters", "Drivers, cooks & chefs", "Elderly caregivers & gardeners"],
+// // //   },
+// // //   {
+// // //     terminal: "A",
+// // //     code: "SH-03",
+// // //     icon: Clock,
+// // //     title: "Temporary Staffing",
+// // //     coverage: "Seasonal & project-based",
+// // //     tagline: "Short-term coverage without the admin",
+// // //     description:
+// // //       "Workers for seasonal peaks, project surges, or sudden gaps, contracted and paid through us so your team doesn't inherit the HR overhead of a short posting.",
+// // //     features: ["Payroll & HR handled end-to-end", "Seasonal surge coverage", "Compliant short-term contracts"],
+// // //   },
+// // //   {
+// // //     terminal: "B",
+// // //     code: "SH-04",
+// // //     icon: Globe,
+// // //     title: "Overseas Recruitment",
+// // //     coverage: "28+ countries",
+// // //     tagline: "Sourced abroad, documented before departure",
+// // //     description:
+// // //       "Access to talent pools across Asia, Africa, Europe and the Middle East, with medical fitness, PDOS and visa paperwork handled before anyone boards a flight.",
+// // //     features: ["28+ approved source countries", "Visa & PDOS assistance", "Medical & documentation handling"],
+// // //   },
+// // //   {
+// // //     terminal: "B",
+// // //     code: "SH-05",
+// // //     icon: Megaphone,
+// // //     title: "Mass Recruitment Campaigns",
+// // //     coverage: "500–5,000+ per campaign",
+// // //     tagline: "On-site interviews, trade tests, same-day offers",
+// // //     newRoute: true,
+// // //     description:
+// // //       "We run the interviews where the candidates are: face-to-face rounds, trade tests and exams conducted on-site, with offers made the same day and deployment in 25–30 days.",
+// // //     features: ["On-site interviews & trade tests", "500–5,000+ candidates per campaign", "25–30 day deployment"],
+// // //   },
+// // //   {
+// // //     terminal: "B",
+// // //     code: "SH-06",
+// // //     icon: Search,
+// // //     title: "Executive Search",
+// // //     coverage: "Confidential",
+// // //     tagline: "Senior hires, sourced without a job posting",
+// // //     description:
+// // //       "Confidential headhunting for senior and C-suite roles, reaching passive candidates through direct outreach and network mapping rather than an open listing.",
+// // //     features: ["Passive candidate outreach", "Psychometric assessment", "Full confidentiality"],
+// // //   },
+// // // ];
+
+// // // const OFFICE = {
+// // //   addressLines: ["Hawalli, Block 11, Koutiba Street,", "Building 21, Beside Grand Hyper Market,", "Office No. 8, Kuwait"],
+// // //   phone: "+965 50987778",
+// // // };
+
+// // // const TERMINALS = {
+// // //   A: { label: "Terminal A", name: "Based in Kuwait", caption: "Roles filled within the country", color: "#12233F" },
+// // //   B: { label: "Terminal B", name: "Beyond Kuwait", caption: "Roles sourced from 28+ countries", color: "#8A6A18" },
+// // // };
+
+// // // // ─── Row ─────────────────────────────────────────────────────────────────────
+
+// // // function RouteRow({ route, isOpen, onToggle }) {
+// // //   const Icon = route.icon;
+// // //   const t = TERMINALS[route.terminal];
+
+// // //   return (
+// // //     <div className="border-b" style={{ borderColor: "#D7DCE5" }}>
+// // //       <button
+// // //         onClick={onToggle}
+// // //         className="w-full text-left grid grid-cols-[auto_auto_1fr_auto_auto] sm:grid-cols-[72px_40px_1fr_180px_28px] items-center gap-4 sm:gap-6 py-5 group"
+// // //       >
+// // //         <span className="font-['JetBrains_Mono'] text-[13px] tracking-tight" style={{ color: t.color }}>
+// // //           {route.code}
+// // //         </span>
+
+// // //         <span
+// // //           className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+// // //           style={{ background: `${t.color}12` }}
+// // //         >
+// // //           <Icon size={16} style={{ color: t.color }} />
+// // //         </span>
+
+// // //         <span className="min-w-0">
+// // //           <span className="flex items-center gap-2 flex-wrap">
+// // //             <span className="font-['Fraunces'] text-[19px] sm:text-[21px] font-semibold text-[#0B1220] leading-snug">
+// // //               {route.title}
+// // //             </span>
+// // //             {route.newRoute && (
+// // //               <span
+// // //                 className="font-['JetBrains_Mono'] text-[10px] tracking-wide px-1.5 py-[2px] rounded-sm flex-shrink-0"
+// // //                 style={{ background: "#8A6A181A", color: "#8A6A18" }}
+// // //               >
+// // //                 NEW ROUTE
+// // //               </span>
+// // //             )}
+// // //           </span>
+// // //           <span className="hidden sm:block text-[13px] text-[#5B6472] mt-0.5">{route.tagline}</span>
+// // //         </span>
+
+// // //         <span className="hidden sm:block text-[13px] text-[#5B6472] text-right font-['JetBrains_Mono']">
+// // //           {route.coverage}
+// // //         </span>
+
+// // //         <motion.span
+// // //           animate={{ rotate: isOpen ? 180 : 0 }}
+// // //           transition={{ duration: 0.25 }}
+// // //           className="text-[#5B6472] justify-self-end"
+// // //         >
+// // //           <ChevronDown size={18} />
+// // //         </motion.span>
+// // //       </button>
+
+// // //       <AnimatePresence initial={false}>
+// // //         {isOpen && (
+// // //           <motion.div
+// // //             initial={{ height: 0, opacity: 0 }}
+// // //             animate={{ height: "auto", opacity: 1 }}
+// // //             exit={{ height: 0, opacity: 0 }}
+// // //             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+// // //             className="overflow-hidden"
+// // //           >
+// // //             <div className="pb-6 pl-0 sm:pl-[136px] pr-8 grid sm:grid-cols-[1fr_auto] gap-6">
+// // //               <p className="text-[14px] leading-relaxed text-[#5B6472] max-w-xl sm:hidden">{route.tagline}</p>
+// // //               <p className="text-[14px] leading-relaxed text-[#3a4150] max-w-xl">{route.description}</p>
+// // //               <ul className="flex flex-col gap-2 flex-shrink-0">
+// // //                 {route.features.map((f) => (
+// // //                   <li key={f} className="flex items-center gap-2 text-[13px] text-[#3a4150]">
+// // //                     <CircleDot size={10} style={{ color: t.color, flexShrink: 0 }} />
+// // //                     {f}
+// // //                   </li>
+// // //                 ))}
+// // //               </ul>
+// // //             </div>
+// // //           </motion.div>
+// // //         )}
+// // //       </AnimatePresence>
+// // //     </div>
+// // //   );
+// // // }
+
+// // // // ─── Terminal group ──────────────────────────────────────────────────────────
+
+// // // function TerminalGroup({ terminalKey, openCode, setOpenCode }) {
+// // //   const t = TERMINALS[terminalKey];
+// // //   const rows = ROUTES.filter((r) => r.terminal === terminalKey);
+
+// // //   return (
+// // //     <div className="mb-14 last:mb-0">
+// // //       <div
+// // //         className="flex items-baseline justify-between gap-4 pb-3 mb-1 border-b-2"
+// // //         style={{ borderColor: t.color }}
+// // //       >
+// // //         <div className="flex items-baseline gap-3">
+// // //           <span
+// // //             className="font-['JetBrains_Mono'] text-[11px] tracking-widest px-2 py-1 rounded-sm text-white"
+// // //             style={{ background: t.color }}
+// // //           >
+// // //             {t.label}
+// // //           </span>
+// // //           <h3 className="font-['Fraunces'] text-[20px] sm:text-[23px] font-semibold text-[#0B1220]">{t.name}</h3>
+// // //         </div>
+// // //         <span className="hidden sm:block text-[12px] text-[#5B6472] font-['JetBrains_Mono']">{t.caption}</span>
+// // //       </div>
+
+// // //       <div>
+// // //         {rows.map((route) => (
+// // //           <RouteRow
+// // //             key={route.code}
+// // //             route={route}
+// // //             isOpen={openCode === route.code}
+// // //             onToggle={() => setOpenCode(openCode === route.code ? null : route.code)}
+// // //           />
+// // //         ))}
+// // //       </div>
+// // //     </div>
+// // //   );
+// // // }
+
+// // // // ─── Main Section ────────────────────────────────────────────────────────────
+
+// // // export default function ServicesSection() {
+// // //   const sectionRef = useRef(null);
+// // //   const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
+// // //   const navigate = useNavigate();
+// // //   const [openCode, setOpenCode] = useState("SH-01");
+
+// // //   return (
+// // //     <section ref={sectionRef} className="relative bg-[#EFF1F5] overflow-hidden">
+// // //       <style>{`
+// // //         @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+// // //       `}</style>
+
+// // //       {/* ── Hero / manifest header (navy band) ─────────────────────────── */}
+// // //       <div className="relative bg-[#12233F] pt-20 sm:pt-28 pb-16 sm:pb-20 overflow-hidden">
+// // //         <div
+// // //           className="absolute inset-0 opacity-[0.05] pointer-events-none"
+// // //           style={{
+// // //             backgroundImage:
+// // //               "repeating-linear-gradient(90deg, white 0, white 1px, transparent 1px, transparent 96px)",
+// // //           }}
+// // //         />
+// // //         {/* Gold corner ribbon — matches the letterhead's top-right accent */}
+// // //         <div
+// // //           className="absolute -top-6 -right-6 w-40 h-40 pointer-events-none"
+// // //           style={{
+// // //             background: "linear-gradient(135deg, transparent 48%, #C9A227 50%, #8A6A18 100%)",
+// // //             clipPath: "polygon(30% 0, 100% 0, 100% 70%)",
+// // //           }}
+// // //         />
+// // //         <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-10">
+// // //           <motion.p
+// // //             initial={{ opacity: 0, y: 8 }}
+// // //             animate={isInView ? { opacity: 1, y: 0 } : {}}
+// // //             transition={{ duration: 0.5 }}
+// // //             className="font-['JetBrains_Mono'] text-[12px] tracking-widest text-[#C9A227] mb-6"
+// // //           >
+// // //             MANIFEST NO. SH/2026 — ISSUED FROM KUWAIT HQ
+// // //           </motion.p>
+
+// // //           <motion.h2
+// // //             initial={{ opacity: 0, y: 20 }}
+// // //             animate={isInView ? { opacity: 1, y: 0 } : {}}
+// // //             transition={{ delay: 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+// // //             className="font-['Fraunces'] font-semibold text-white leading-[1.08] mb-5 max-w-2xl"
+// // //             style={{ fontSize: "clamp(32px, 4.2vw, 54px)" }}
+// // //           >
+// // //             Two terminals. One workforce plan.
+// // //           </motion.h2>
+
+// // //           <motion.p
+// // //             initial={{ opacity: 0, y: 16 }}
+// // //             animate={isInView ? { opacity: 1, y: 0 } : {}}
+// // //             transition={{ delay: 0.15, duration: 0.55 }}
+// // //             className="text-[15px] sm:text-[16px] text-white/70 leading-relaxed max-w-lg font-light mb-12"
+// // //           >
+// // //             Some roles are filled from Kuwait's own market. Others are sourced
+// // //             from 28 countries and flown in. Every route below runs through
+// // //             the same team, from first interview to first day.
+// // //           </motion.p>
+
+// // //           <motion.div
+// // //             initial={{ opacity: 0, y: 16 }}
+// // //             animate={isInView ? { opacity: 1, y: 0 } : {}}
+// // //             transition={{ delay: 0.22, duration: 0.55 }}
+// // //             className="flex flex-wrap gap-x-10 gap-y-6"
+// // //           >
+// // //             {STATS.map((s, i) => (
+// // //               <div key={s.label} className="flex items-baseline gap-2">
+// // //                 <span className="font-['Fraunces'] font-semibold text-white text-[28px] sm:text-[32px] leading-none">
+// // //                   {s.value}
+// // //                 </span>
+// // //                 <span className="text-[12px] text-white/55 font-['JetBrains_Mono'] uppercase tracking-wide">
+// // //                   {s.label}
+// // //                 </span>
+// // //                 {i < STATS.length - 1 && <span className="hidden sm:inline text-white/20 ml-8">/</span>}
+// // //               </div>
+// // //             ))}
+// // //           </motion.div>
+// // //         </div>
+// // //       </div>
+
+// // //       {/* ── Route manifest ──────────────────────────────────────────────── */}
+// // //       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-20">
+// // //         <TerminalGroup terminalKey="A" openCode={openCode} setOpenCode={setOpenCode} />
+// // //         <TerminalGroup terminalKey="B" openCode={openCode} setOpenCode={setOpenCode} />
+
+// // //         {/* ── Boarding-pass CTA ────────────────────────────────────────── */}
+// // //         <motion.div
+// // //           initial={{ opacity: 0, y: 24 }}
+// // //           whileInView={{ opacity: 1, y: 0 }}
+// // //           viewport={{ once: true, margin: "-60px" }}
+// // //           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+// // //           className="mt-6 rounded-lg overflow-hidden border"
+// // //           style={{ borderColor: "#D7DCE5", background: "#FFFFFF" }}
+// // //         >
+// // //           <div className="grid sm:grid-cols-[1fr_auto] relative">
+// // //             <div
+// // //               className="hidden sm:block absolute top-0 bottom-0 right-[220px] border-l border-dashed"
+// // //               style={{ borderColor: "#D7DCE5" }}
+// // //             />
+
+// // //             <div className="p-8 sm:p-10">
+// // //               <p className="font-['JetBrains_Mono'] text-[11px] tracking-widest text-[#8A6A18] mb-3">
+// // //                 READY WHEN YOU ARE
+// // //               </p>
+// // //               <h3 className="font-['Fraunces'] font-semibold text-[#0B1220] text-[26px] sm:text-[30px] leading-snug mb-3">
+// // //                 Tell us the headcount. We'll find the route.
+// // //               </h3>
+// // //               <p className="text-[14px] text-[#5B6472] leading-relaxed max-w-md">
+// // //                 One executive or a thousand skilled workers, local or overseas
+// // //                 — a recruitment specialist will map the fastest compliant path
+// // //                 to your first day of coverage.
+// // //               </p>
+// // //             </div>
+
+// // //             <div
+// // //               className="p-8 sm:p-10 sm:pl-6 flex flex-col justify-center gap-3 sm:w-[220px] border-t sm:border-t-0"
+// // //               style={{ borderColor: "#D7DCE5" }}
+// // //             >
+// // //               <motion.button
+// // //                 whileHover={{ y: -1 }}
+// // //                 whileTap={{ scale: 0.98 }}
+// // //                 onClick={() => navigate("/contact")}
+// // //                 className="flex items-center justify-center gap-2 bg-[#12233F] text-white px-5 py-3.5 rounded-md text-[13px] font-semibold tracking-wide hover:bg-[#1B3A6B] transition-colors duration-200"
+// // //               >
+// // //                 Get a free consultation
+// // //               </motion.button>
+// // //               <button
+// // //                 className="flex items-center justify-center gap-2 border px-5 py-3.5 rounded-md text-[13px] font-semibold tracking-wide text-[#12233F] hover:bg-[#EFF1F5] transition-colors duration-200"
+// // //                 style={{ borderColor: "#D7DCE5" }}
+// // //               >
+// // //                 Download company profile
+// // //                 <ArrowUpRight size={13} />
+// // //               </button>
+// // //             </div>
+// // //           </div>
+// // //         </motion.div>
+// // //       </div>
+
+// // //       {/* ── Office contact bar — matches the letterhead footer ──────────── */}
+// // //       {/* <div className="relative bg-[#12233F] overflow-hidden">
+// // //         <div
+// // //           className="absolute -bottom-6 -left-6 w-40 h-40 pointer-events-none"
+// // //           style={{
+// // //             background: "linear-gradient(-45deg, transparent 48%, #C9A227 50%, #8A6A18 100%)",
+// // //             clipPath: "polygon(0 30%, 70% 100%, 0 100%)",
+// // //           }}
+// // //         />
+// // //         <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8">
+// // //           <div className="flex items-start gap-3">
+// // //             <MapPin size={16} className="text-[#C9A227] flex-shrink-0 mt-[3px]" />
+// // //             <p className="text-[13px] text-white/80 leading-relaxed">
+// // //               {OFFICE.addressLines.map((line) => (
+// // //                 <span key={line} className="block">
+// // //                   {line}
+// // //                 </span>
+// // //               ))}
+// // //             </p>
+// // //           </div>
+// // //           <span className="hidden sm:block w-px self-stretch bg-white/15" />
+// // //           <div className="flex items-center gap-3">
+// // //             <Phone size={16} className="text-[#C9A227] flex-shrink-0" />
+// // //             <span className="font-['JetBrains_Mono'] text-[14px] text-white">{OFFICE.phone}</span>
+// // //           </div>
+// // //         </div> */}
+// // //       {/* </div> */}
+// // //     </section>
+// // //   );
+// // // }
+
+// // import { motion } from "framer-motion";
+// // import { useNavigate } from "react-router-dom";
+// // import {
+// //   MapPin,
+// //   Home,
+// //   Clock,
+// //   Globe,
+// //   Megaphone,
+// //   Search,
+// //   Check,
+// //   ArrowRight,
+// //   Phone,
+// // } from "lucide-react";
+
+// // /* ─── Brand palette (matches Navbar.jsx / Footer.jsx / HeroSection.jsx / StatsSection.jsx / AboutPreviewSection.jsx / RecruitmentProcessSection.jsx) ─── */
+// // const BRAND = {
+// //   navy: "#0d2a56",
+// //   navyDark: "#081a38",
+// //   royal: "#1d4fa0",
+// //   gold: "#d1a125",
+// // };
+
+// // const STATS = [
+// //   { value: "7+", label: "Years operating" },
+// //   { value: "20K+", label: "Candidates placed" },
+// //   { value: "28+", label: "Source countries" },
+// //   { value: "98%", label: "Client retention" },
+// // ];
+
+// // const SERVICES = [
+// //   {
+// //     category: "local",
+// //     code: "01",
+// //     icon: MapPin,
+// //     title: "Local Recruitment",
+// //     tagline: "Talent already in-market, ready to start",
+// //     description:
+// //       "Placements drawn from Kuwait's local labour market for roles that need someone in the seat fast, from a pre-screened pool kept on standby.",
+// //     features: ["Pre-screened local pool", "Shortlist within 72 hours", "Immediate onboarding"],
+// //   },
+// //   {
+// //     category: "local",
+// //     code: "02",
+// //     icon: Home,
+// //     title: "Domestic Recruitment",
+// //     tagline: "Household and facility roles, vetted first",
+// //     description:
+// //       "Housemaids, nannies, drivers, cooks and caregivers, each background-checked and reference-verified before introduction.",
+// //     features: ["Housemaids & nannies", "Drivers, cooks & chefs", "Elderly caregivers & gardeners"],
+// //   },
+// //   {
+// //     category: "local",
+// //     code: "03",
+// //     icon: Clock,
+// //     title: "Temporary Staffing",
+// //     tagline: "Short-term coverage without the admin",
+// //     description:
+// //       "Workers for seasonal peaks or project surges, contracted and paid through us so your team carries no extra HR overhead.",
+// //     features: ["Payroll handled end-to-end", "Seasonal surge coverage", "Compliant short-term contracts"],
+// //   },
+// //   {
+// //     category: "abroad",
+// //     code: "04",
+// //     icon: Globe,
+// //     title: "Overseas Recruitment",
+// //     tagline: "Sourced abroad, documented before departure",
+// //     description:
+// //       "Access to talent pools across Asia, Africa, Europe and the Middle East, with medical fitness and visa paperwork cleared before departure.",
+// //     features: ["28+ approved source countries", "Visa & PDOS assistance", "Medical & documentation handling"],
+// //   },
+// //   {
+// //     category: "abroad",
+// //     code: "05",
+// //     icon: Megaphone,
+// //     title: "Mass Recruitment Campaigns",
+// //     tagline: "On-site interviews, trade tests, same-day offers",
+// //     isNew: true,
+// //     description:
+// //       "We run interviews where candidates are: face-to-face rounds and trade tests on-site, offers made the same day, deployment in 25–30 days.",
+// //     features: ["On-site interviews & trade tests", "500–5,000+ per campaign", "25–30 day deployment"],
+// //   },
+// //   {
+// //     category: "abroad",
+// //     code: "06",
+// //     icon: Search,
+// //     title: "Executive Search",
+// //     tagline: "Senior hires, sourced without a job posting",
+// //     description:
+// //       "Confidential headhunting for senior and C-suite roles, reaching passive candidates through direct outreach rather than an open listing.",
+// //     features: ["Passive candidate outreach", "Psychometric assessment", "Full confidentiality"],
+// //   },
+// // ];
+
+// // const CATEGORIES = {
+// //   local: { name: "Recruitment within Kuwait", caption: "Filled from the local market", color: BRAND.navy },
+// //   abroad: { name: "Recruitment from abroad", caption: "Sourced from 28+ countries", color: BRAND.gold },
+// // };
+
+// // const OFFICE = {
+// //   addressLines: ["Hawalli, Block 11, Koutiba Street,", "Building 21, Beside Grand Hyper Market,", "Office No. 8, Kuwait"],
+// //   phone: "+965 50987778",
+// // };
+
+// // // ─── Service card ────────────────────────────────────────────────────────────
+
+// // function ServiceCard({ service, index }) {
+// //   const Icon = service.icon;
+// //   const accent = CATEGORIES[service.category].color;
+
+// //   return (
+// //     <motion.div
+// //       initial={{ opacity: 0, y: 16 }}
+// //       whileInView={{ opacity: 1, y: 0 }}
+// //       viewport={{ once: true, margin: "-40px" }}
+// //       transition={{ duration: 0.45, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+// //       className="h-full rounded-[16px] p-6 sm:p-7 border flex flex-col"
+// //       style={{ borderColor: "rgba(13,42,86,0.1)" }}
+// //     >
+// //       <div className="flex items-start justify-between mb-5">
+// //         <span
+// //           className="w-11 h-11 rounded-[11px] flex items-center justify-center flex-shrink-0"
+// //           style={{ background: `${accent}12` }}
+// //         >
+// //           <Icon size={19} strokeWidth={1.8} style={{ color: accent }} />
+// //         </span>
+// //         <div className="flex items-center gap-2">
+// //           {service.isNew && (
+// //             <span
+// //               className="text-[10px] font-bold px-2 py-[3px] rounded-full"
+// //               style={{ background: `${BRAND.gold}18`, color: BRAND.gold }}
+// //             >
+// //               New
+// //             </span>
+// //           )}
+// //           <span className="font-mono text-[11px]" style={{ color: "rgba(13,42,86,0.3)" }}>
+// //             {service.code}
+// //           </span>
+// //         </div>
+// //       </div>
+
+// //       <h3
+// //         className="font-bold text-[17.5px] text-gray-900 mb-1.5 leading-snug"
+// //         style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+// //       >
+// //         {service.title}
+// //       </h3>
+// //       <p className="text-[12.5px] font-semibold mb-3" style={{ color: accent }}>
+// //         {service.tagline}
+// //       </p>
+// //       <p className="text-[13.5px] text-gray-500 leading-relaxed mb-5">{service.description}</p>
+
+// //       <ul className="mt-auto flex flex-col gap-2 pt-4 border-t" style={{ borderColor: "rgba(13,42,86,0.08)" }}>
+// //         {service.features.map((f) => (
+// //           <li key={f} className="flex items-start gap-2 text-[12.5px] text-gray-600">
+// //             <Check size={13} style={{ color: accent, flexShrink: 0, marginTop: "3px" }} />
+// //             {f}
+// //           </li>
+// //         ))}
+// //       </ul>
+// //     </motion.div>
+// //   );
+// // }
+
+// // // ─── Category group ──────────────────────────────────────────────────────────
+
+// // function CategoryGroup({ categoryKey }) {
+// //   const cat = CATEGORIES[categoryKey];
+// //   const items = SERVICES.filter((s) => s.category === categoryKey);
+
+// //   return (
+// //     <div className="mb-14 last:mb-0">
+// //       <div className="flex items-baseline justify-between gap-4 pb-4 mb-6 border-b" style={{ borderColor: "rgba(13,42,86,0.1)" }}>
+// //         <div className="flex items-baseline gap-3">
+// //           <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: cat.color }} />
+// //           <h3 className="font-bold text-[19px] sm:text-[21px] text-gray-900" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+// //             {cat.name}
+// //           </h3>
+// //         </div>
+// //         <span className="hidden sm:block text-[12.5px] text-gray-400">{cat.caption}</span>
+// //       </div>
+
+// //       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+// //         {items.map((service, i) => (
+// //           <ServiceCard key={service.code} service={service} index={i} />
+// //         ))}
+// //       </div>
+// //     </div>
+// //   );
+// // }
+
+// // // ─── Main Section ────────────────────────────────────────────────────────────
+
+// // export default function ServicesSection() {
+// //   const navigate = useNavigate();
+
+// //   return (
+// //     <section className="relative py-16 sm:py-24 bg-white">
+// //       <style>{`
+// //         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+// //       `}</style>
+
+// //       <div className="max-w-[1180px] mx-auto px-4 sm:px-8 lg:px-12">
+// //         {/* ── Header ────────────────────────────────────────────────────── */}
+// //         <div className="max-w-[640px] mb-10 sm:mb-12">
+// //           <p className="text-[12.5px] font-semibold mb-4" style={{ color: BRAND.royal }}>
+// //             Our services
+// //           </p>
+// //           <h2
+// //             className="font-black text-gray-900 leading-tight tracking-tight mb-4"
+// //             style={{ fontSize: "clamp(26px, 3.6vw, 40px)", fontFamily: "'Playfair Display', Georgia, serif" }}
+// //           >
+// //             Where does your next hire come from?
+// //           </h2>
+// //           <p className="text-[14.5px] leading-relaxed text-gray-500">
+// //             Some roles are filled from Kuwait's own market. Others are sourced
+// //             from 28 countries and flown in. Every service below runs through
+// //             the same team, from first interview to first day.
+// //           </p>
+// //         </div>
+
+// //         {/* ── Stat strip ────────────────────────────────────────────────── */}
+// //         <div className="flex flex-wrap gap-x-10 gap-y-4 mb-14 pb-10 border-b" style={{ borderColor: "rgba(13,42,86,0.08)" }}>
+// //           {STATS.map((s) => (
+// //             <div key={s.label} className="flex items-baseline gap-2">
+// //               <span
+// //                 className="font-black text-[24px] sm:text-[28px] leading-none"
+// //                 style={{ color: BRAND.navy, fontFamily: "'Playfair Display', Georgia, serif" }}
+// //               >
+// //                 {s.value}
+// //               </span>
+// //               <span className="text-[12px] text-gray-400 uppercase tracking-wide">{s.label}</span>
+// //             </div>
+// //           ))}
+// //         </div>
+
+// //         {/* ── Service catalog ──────────────────────────────────────────── */}
+// //         <CategoryGroup categoryKey="local" />
+// //         <CategoryGroup categoryKey="abroad" />
+
+// //         {/* ── Closing panel ─────────────────────────────────────────────── */}
+// //         <motion.div
+// //           initial={{ opacity: 0, y: 20 }}
+// //           whileInView={{ opacity: 1, y: 0 }}
+// //           viewport={{ once: true }}
+// //           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+// //           className="mt-4 rounded-[16px] p-6 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6"
+// //           style={{ background: BRAND.navyDark }}
+// //         >
+// //           <div className="text-center sm:text-left max-w-md">
+// //             <p
+// //               className="font-black text-white leading-tight mb-1.5"
+// //               style={{ fontSize: "clamp(18px, 2.4vw, 24px)", fontFamily: "'Playfair Display', Georgia, serif" }}
+// //             >
+// //               Tell us the headcount. We'll find the route.
+// //             </p>
+// //             <p className="text-[13.5px]" style={{ color: "rgba(255,255,255,0.55)" }}>
+// //               One executive or a thousand skilled workers, local or overseas
+// //               — we'll map the fastest compliant path to your first day of coverage.
+// //             </p>
+// //           </div>
+
+// //           <div className="flex flex-col sm:flex-row items-center gap-3 flex-shrink-0 w-full sm:w-auto">
+// //             <motion.button
+// //               whileHover={{ y: -1 }}
+// //               whileTap={{ scale: 0.98 }}
+// //               onClick={() => navigate("/contact")}
+// //               className="inline-flex items-center justify-center gap-2 text-[13px] font-bold px-6 py-3.5 rounded-[10px] w-full sm:w-auto"
+// //               style={{ background: BRAND.gold, color: BRAND.navyDark }}
+// //             >
+// //               Get a free consultation
+// //               <ArrowRight size={15} />
+// //             </motion.button>
+// //             <button
+// //               className="inline-flex items-center justify-center gap-2 text-[13px] font-bold px-6 py-3.5 rounded-[10px] border w-full sm:w-auto text-white"
+// //               style={{ borderColor: "rgba(255,255,255,0.25)" }}
+// //             >
+// //               Download company profile
+// //             </button>
+// //           </div>
+// //         </motion.div>
+
+// //         {/* ── Office contact line ──────────────────────────────────────── */}
+// //         {/* <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 text-gray-500">
+// //           <div className="flex items-start gap-2.5">
+// //             <MapPin size={15} style={{ color: BRAND.royal }} className="flex-shrink-0 mt-[3px]" />
+// //             <p className="text-[13px] leading-relaxed">
+// //               {OFFICE.addressLines.map((line) => (
+// //                 <span key={line} className="block">{line}</span>
+// //               ))}
+// //             </p>
+// //           </div>
+// //           <div className="flex items-center gap-2.5">
+// //             <Phone size={15} style={{ color: BRAND.royal }} className="flex-shrink-0" />
+// //             <span className="text-[13px] font-medium text-gray-700">{OFFICE.phone}</span>
+// //           </div>
+// //         </div> */}
+// //       </div>
+// //     </section>
+// //   );
+// // }
+
+// import { motion } from "framer-motion";
+// import { useNavigate } from "react-router-dom";
+// import {
+//   MapPin,
+//   Home,
+//   Clock,
+//   Globe,
+//   Megaphone,
+//   Search,
+//   Check,
+//   ArrowRight,
+// } from "lucide-react";
+
+// /* ─── Brand palette ─── */
+// const BRAND = {
+//   navy: "#0d2a56",
+//   navyDark: "#081a38",
+//   royal: "#1d4fa0",
+//   gold: "#d1a125",
+// };
+
+// const STATS = [
+//   { value: "7+", label: "Years operating" },
+//   { value: "20K+", label: "Candidates placed" },
+//   { value: "28+", label: "Source countries" },
+//   { value: "98%", label: "Client retention" },
+// ];
+
+// const SERVICES = [
+//   {
+//     category: "local",
+//     code: "01",
+//     icon: MapPin,
+//     title: "Local Recruitment",
+//     tagline: "Talent already in-market, ready to start",
+//     description:
+//       "Placements drawn from Kuwait's local labour market for roles that need someone in the seat fast, from a pre-screened pool kept on standby.",
+//     features: ["Pre-screened local pool", "Shortlist within 72 hours", "Immediate onboarding"],
+//   },
+//   {
+//     category: "local",
+//     code: "02",
+//     icon: Home,
+//     title: "Domestic Recruitment",
+//     tagline: "Household and facility roles, vetted first",
+//     description:
+//       "Housemaids, nannies, drivers, cooks and caregivers, each background-checked and reference-verified before introduction.",
+//     features: ["Housemaids & nannies", "Drivers, cooks & chefs", "Elderly caregivers & gardeners"],
+//   },
+//   {
+//     category: "local",
+//     code: "03",
+//     icon: Clock,
+//     title: "Temporary Staffing",
+//     tagline: "Short-term coverage without the admin",
+//     description:
+//       "Workers for seasonal peaks or project surges, contracted and paid through us so your team carries no extra HR overhead.",
+//     features: ["Payroll handled end-to-end", "Seasonal surge coverage", "Compliant short-term contracts"],
+//   },
+//   {
+//     category: "abroad",
+//     code: "04",
+//     icon: Globe,
+//     title: "Overseas Recruitment",
+//     tagline: "Sourced abroad, documented before departure",
+//     description:
+//       "Access to talent pools across Asia, Africa, Europe and the Middle East, with medical fitness and visa paperwork cleared before departure.",
+//     features: ["28+ approved source countries", "Visa & PDOS assistance", "Medical & documentation handling"],
+//   },
+//   {
+//     category: "abroad",
+//     code: "05",
+//     icon: Megaphone,
+//     title: "Mass Recruitment Campaigns",
+//     tagline: "On-site interviews, trade tests, same-day offers",
+//     isNew: true,
+//     description:
+//       "We run interviews where candidates are: face-to-face rounds and trade tests on-site, offers made the same day, deployment in 25–30 days.",
+//     features: ["On-site interviews & trade tests", "500–5,000+ per campaign", "25–30 day deployment"],
+//   },
+//   {
+//     category: "abroad",
+//     code: "06",
+//     icon: Search,
+//     title: "Executive Search",
+//     tagline: "Senior hires, sourced without a job posting",
+//     description:
+//       "Confidential headhunting for senior and C-suite roles, reaching passive candidates through direct outreach rather than an open listing.",
+//     features: ["Passive candidate outreach", "Psychometric assessment", "Full confidentiality"],
+//   },
+// ];
+
+// const CATEGORIES = {
+//   local: { name: "Recruitment within Kuwait", caption: "Filled from the local market", color: BRAND.navy },
+//   abroad: { name: "Recruitment from abroad", caption: "Sourced from 28+ countries", color: BRAND.gold },
+// };
+
+// // ─── Service card ────────────────────────────────────────────────────────────
+
+// function ServiceCard({ service, index }) {
+//   const Icon = service.icon;
+//   const accent = CATEGORIES[service.category].color;
+
+//   return (
+//     <motion.div
+//       initial={{ opacity: 0, y: 16 }}
+//       whileInView={{ opacity: 1, y: 0 }}
+//       viewport={{ once: true, margin: "-40px" }}
+//       transition={{ duration: 0.45, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+//       className="h-full rounded-2xl p-5 sm:p-6 border flex flex-col bg-white shadow-sm hover:shadow-md transition-shadow duration-200"
+//       style={{ borderColor: "rgba(13,42,86,0.1)" }}
+//     >
+//       <div className="flex items-start justify-between mb-4">
+//         <span
+//           className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+//           style={{ background: `${accent}12` }}
+//         >
+//           <Icon size={18} strokeWidth={1.8} style={{ color: accent }} />
+//         </span>
+//         <div className="flex items-center gap-2">
+//           {service.isNew && (
+//             <span
+//               className="text-[10px] font-bold px-2 py-[2px] rounded-full uppercase tracking-wider"
+//               style={{ background: `${BRAND.gold}18`, color: BRAND.gold }}
+//             >
+//               New
+//             </span>
+//           )}
+//           <span className="font-mono text-[11px] font-medium" style={{ color: "rgba(13,42,86,0.35)" }}>
+//             {service.code}
+//           </span>
+//         </div>
+//       </div>
+
+//       <h3
+//         className="font-bold text-[16px] xl:text-[17px] text-gray-900 mb-1 leading-snug font-playfair"
+//       >
+//         {service.title}
+//       </h3>
+//       <p className="text-[12px] xl:text-[12.5px] font-semibold mb-2.5" style={{ color: accent }}>
+//         {service.tagline}
+//       </p>
+//       <p className="text-[13px] xl:text-[13.5px] text-gray-500 leading-relaxed mb-4 flex-grow">
+//         {service.description}
+//       </p>
+
+//       <ul className="mt-auto flex flex-col gap-2 pt-3.5 border-t" style={{ borderColor: "rgba(13,42,86,0.08)" }}>
+//         {service.features.map((f) => (
+//           <li key={f} className="flex items-start gap-2 text-[12px] xl:text-[12.5px] text-gray-600">
+//             <Check size={13} style={{ color: accent, flexShrink: 0, marginTop: "2px" }} />
+//             <span>{f}</span>
+//           </li>
+//         ))}
+//       </ul>
+//     </motion.div>
+//   );
+// }
+
+// // ─── Category group ──────────────────────────────────────────────────────────
+
+// function CategoryGroup({ categoryKey }) {
+//   const cat = CATEGORIES[categoryKey];
+//   const items = SERVICES.filter((s) => s.category === categoryKey);
+
+//   return (
+//     <div className="mb-10 xl:mb-12 last:mb-0">
+//       <div className="flex items-baseline justify-between gap-4 pb-3 mb-5 border-b" style={{ borderColor: "rgba(13,42,86,0.1)" }}>
+//         <div className="flex items-baseline gap-2.5">
+//           <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: cat.color }} />
+//           <h3 className="font-bold text-[18px] sm:text-[20px] text-gray-900 font-playfair">
+//             {cat.name}
+//           </h3>
+//         </div>
+//         <span className="hidden sm:block text-[12px] text-gray-400 font-medium">{cat.caption}</span>
+//       </div>
+
+//       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+//         {items.map((service, i) => (
+//           <ServiceCard key={service.code} service={service} index={i} />
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
+
+// // ─── Main Section ────────────────────────────────────────────────────────────
+
+// export default function ServicesSection() {
+//   const navigate = useNavigate();
+
+//   return (
+//     <section className="relative py-12 sm:py-16 xl:py-20 bg-white">
+//       <style>{`
+//         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+//         .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+//       `}</style>
+
+//       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+//         {/* ── Header ────────────────────────────────────────────────────── */}
+//         <div className="max-w-[600px] mb-8 sm:mb-10">
+//           <p className="text-[12px] xl:text-[12.5px] font-bold uppercase tracking-wider mb-2" style={{ color: BRAND.royal }}>
+//             Our services
+//           </p>
+//           <h2
+//             className="font-black text-gray-900 leading-tight tracking-tight mb-3 font-playfair"
+//             style={{ fontSize: "clamp(24px, 2.8vw, 36px)" }}
+//           >
+//             Where does your next hire come from?
+//           </h2>
+//           <p className="text-[13.5px] xl:text-[14.5px] leading-relaxed text-gray-500">
+//             Some roles are filled from Kuwait's own market. Others are sourced
+//             from 28 countries and flown in. Every service below runs through
+//             the same team, from first interview to first day.
+//           </p>
+//         </div>
+
+//         {/* ── Stat strip ────────────────────────────────────────────────── */}
+//         <div className="flex flex-wrap items-center justify-between gap-6 mb-10 pb-8 border-b" style={{ borderColor: "rgba(13,42,86,0.08)" }}>
+//           {STATS.map((s) => (
+//             <div key={s.label} className="flex items-baseline gap-2">
+//               <span
+//                 className="font-black text-[22px] sm:text-[26px] leading-none font-playfair"
+//                 style={{ color: BRAND.navy }}
+//               >
+//                 {s.value}
+//               </span>
+//               <span className="text-[11px] xl:text-[12px] text-gray-400 font-semibold uppercase tracking-wider">{s.label}</span>
+//             </div>
+//           ))}
+//         </div>
+
+//         {/* ── Service catalog ──────────────────────────────────────────── */}
+//         <CategoryGroup categoryKey="local" />
+//         <CategoryGroup categoryKey="abroad" />
+
+//         {/* ── Closing panel ─────────────────────────────────────────────── */}
+//         <motion.div
+//           initial={{ opacity: 0, y: 16 }}
+//           whileInView={{ opacity: 1, y: 0 }}
+//           viewport={{ once: true }}
+//           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+//           className="mt-6 rounded-2xl p-6 sm:p-8 xl:p-9 flex flex-col md:flex-row items-center justify-between gap-6"
+//           style={{ background: BRAND.navyDark }}
+//         >
+//           <div className="text-center md:text-left max-w-lg">
+//             <p
+//               className="font-black text-white leading-tight mb-2 font-playfair"
+//               style={{ fontSize: "clamp(18px, 2vw, 22px)" }}
+//             >
+//               Tell us the headcount. We'll find the route.
+//             </p>
+//             <p className="text-[13px] xl:text-[13.5px] leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>
+//               One executive or a thousand skilled workers, local or overseas
+//               — we'll map the fastest compliant path to your first day of coverage.
+//             </p>
+//           </div>
+
+//           <div className="flex flex-col sm:flex-row items-center gap-3 flex-shrink-0 w-full md:w-auto">
+//             <motion.button
+//               whileHover={{ y: -1 }}
+//               whileTap={{ scale: 0.98 }}
+//               onClick={() => navigate("/contact")}
+//               className="inline-flex items-center justify-center gap-2 text-[13px] font-bold px-5 py-3 rounded-xl w-full sm:w-auto shadow-md transition-all duration-200"
+//               style={{ background: BRAND.gold, color: BRAND.navyDark }}
+//             >
+//               Get a free consultation
+//               <ArrowRight size={14} />
+//             </motion.button>
+//             <button
+//               className="inline-flex items-center justify-center gap-2 text-[13px] font-semibold px-5 py-3 rounded-xl border w-full sm:w-auto text-white hover:bg-white/5 transition-colors duration-200"
+//               style={{ borderColor: "rgba(255,255,255,0.2)" }}
+//             >
+//               Download company profile
+//             </button>
+//           </div>
+//         </motion.div>
+//       </div>
+//     </section>
+//   );
+// }
+
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
-  Building2,
+  MapPin,
+  Home,
+  Clock,
   Globe,
-  Users,
   Megaphone,
   Search,
-  Clock,
-  ArrowUpRight,
-  CheckCircle2,
-  ChevronRight,
-  TrendingUp,
-  Award,
-  MapPin,
-  Briefcase,
-  HardHat,
-  Hotel,
-  Stethoscope,
-  ShieldCheck,
-  Truck,
-  ShoppingBag,
-  Home,
-  Wrench,
-  // Mass recruitment section icons
-  ClipboardList,
-  Mic2,
-  Zap,
-  Plane,
-  HeartHandshake,
-  Target,
+  Check,
   ArrowRight,
-  CheckCircle,
 } from "lucide-react";
 
-// ─── Data ────────────────────────────────────────────────────────────────────
+/* ─── Brand palette ─── */
+const BRAND = {
+  navy: "#0d2a56",
+  navyDark: "#081a38",
+  royal: "#1d4fa0",
+  gold: "#d1a125",
+};
 
-const stats = [
-  { value: "7+", label: "Years in Operation", icon: Award },
-  { value: "20K+", label: "Candidates Placed", icon: Users },
-  { value: "28+", label: "Countries Covered", icon: MapPin },
-  { value: "98%", label: "Client Retention", icon: TrendingUp },
+const STATS = [
+  { value: "7+", label: "Years operating" },
+  { value: "20K+", label: "Candidates placed" },
+  { value: "28+", label: "Source countries" },
+  { value: "98%", label: "Client retention" },
 ];
 
-// ── Updated service cards with new content ────────────────────────
-const services = [
+const SERVICES = [
   {
-    id: "01",
+    category: "local",
+    code: "01",
     icon: MapPin,
     title: "Local Recruitment",
-    tagline: "Qatar-ready talent, instantly",
+    tagline: "Talent already in-market, ready to start",
     description:
-      "Immediate placements from Qatar's local market for roles requiring instant onboarding. We maintain a pre-screened pool of candidates available for rapid deployment.",
-    features: [
-      "Instant onboarding capability",
-      "Pre-screened local talent pool",
-      "72-hour shortlist delivery",
-    ],
-    accent: "#154895",
-    accentLight: "rgba(21,72,149,0.08)",
-    gradient: "from-[#154895] to-[#1e5bb8]",
-    href: "/services#local",
+      "Placements drawn from Kuwait's local labour market for roles that need someone in the seat fast, from a pre-screened pool kept on standby.",
+    features: ["Pre-screened local pool", "Shortlist within 72 hours", "Immediate onboarding"],
   },
   {
-    id: "02",
+    category: "local",
+    code: "02",
     icon: Home,
     title: "Domestic Recruitment",
-    tagline: "Trusted home & facility staff",
+    tagline: "Household and facility roles, vetted first",
     description:
-      "Vetted professionals for all domestic and home-based roles. Every candidate undergoes background verification and reference checks before placement.",
-    features: [
-      "Housemaids, Nannies & Babysitters",
-      "House Drivers, Cooks & Chefs",
-      "Elderly Caregivers & Gardeners",
-    ],
-    accent: "#e62224",
-    accentLight: "rgba(230,34,36,0.08)",
-    gradient: "from-[#e62224] to-[#c01a1c]",
-    href: "/services#domestic",
+      "Housemaids, nannies, drivers, cooks and caregivers, each background-checked and reference-verified before introduction.",
+    features: ["Housemaids & nannies", "Drivers, cooks & chefs", "Elderly caregivers & gardeners"],
   },
   {
-    id: "03",
-    icon: Globe,
-    title: "Overseas Recruitment",
-    tagline: "Bridging talent across borders",
-    description:
-      "Access to global talent pools across 28+ countries in Asia, Africa, Europe & the Middle East. Full documentation, medical fitness, and visa processing included.",
-    features: [
-      "28+ approved source countries",
-      "PDOS & visa assistance",
-      "Medical & documentation handling",
-    ],
-    accent: "#2563eb",
-    accentLight: "rgba(37,99,235,0.08)",
-    gradient: "from-[#2563eb] to-[#154895]",
-    href: "/services#overseas",
-  },
-  {
-    id: "04",
-    icon: Megaphone,
-    title: "Mass Recruitment Campaigns",
-    tagline: "On-site interviews · Trade tests · Same-day offers",
-    description:
-      "Take your recruitment globally. We conduct face-to-face interviews, physical trade tests, professional exams, and on-site training in your country of choice.",
-    features: [
-      "On-site interviews & trade tests",
-      "500–5,000+ candidates per campaign",
-      "25–30 day deployment post-interview",
-    ],
-    accent: "#dc2626",
-    accentLight: "rgba(220,38,38,0.08)",
-    gradient: "from-[#dc2626] to-[#b91c1c]",
-    href: "/services/mass",
-    badge: "NEW",
-  },
-  {
-    id: "05",
-    icon: Search,
-    title: "Executive Search",
-    tagline: "C-suite talent, confidentially sourced",
-    description:
-      "Senior-level and C-suite talent acquisition through our confidential, bespoke headhunting process. We engage passive candidates through deep network mapping and discreet outreach.",
-    features: [
-      "Passive candidate outreach",
-      "Psychometric assessments",
-      "100% confidentiality assured",
-    ],
-    accent: "#3b82f6",
-    accentLight: "rgba(59,130,246,0.08)",
-    gradient: "from-[#3b82f6] to-[#2563eb]",
-    href: "/services#executive",
-  },
-  {
-    id: "06",
+    category: "local",
+    code: "03",
     icon: Clock,
     title: "Temporary Staffing",
-    tagline: "On-demand workforce coverage",
+    tagline: "Short-term coverage without the admin",
     description:
-      "On-demand temporary workers for seasonal peaks, project-based needs, or sudden workforce gaps. Fully compliant placements with payroll and HR administration handled end-to-end.",
-    features: [
-      "Payroll & HR administration",
-      "Seasonal surge coverage",
-      "Compliant labor contracts",
-    ],
-    accent: "#b91c1c",
-    accentLight: "rgba(185,28,28,0.08)",
-    gradient: "from-[#b91c1c] to-[#991b1b]",
-    href: "/services#temp",
-  },
-];
-
-// ── Mass Recruitment section data ─────────────────────────────────
-const MASS_STATS = [
-  { value: "100+",  label: "Campaigns Executed",  color: "#154895" },
-  { value: "50K+",  label: "Candidates Assessed",  color: "#dc2626" },
-  { value: "98%+",  label: "Placement Success",    color: "#154895" },
-  { value: "25–30", label: "Days to Deploy",        color: "#dc2626" },
-];
-
-const MASS_OFFERINGS = [
-  {
-    icon: ClipboardList,
-    title: "Complete Campaign Management",
-    accent: "#154895",
-    lightBg: "rgba(21,72,149,0.07)",
-    items: [
-      "Candidate sourcing & shortlisting in target country",
-      "Organisation of interview venues",
-      "Coordination of logistics & accommodation",
-      "Professional interview facilitation",
-    ],
+      "Workers for seasonal peaks or project surges, contracted and paid through us so your team carries no extra HR overhead.",
+    features: ["Payroll handled end-to-end", "Seasonal surge coverage", "Compliant short-term contracts"],
   },
   {
-    icon: Users,
-    title: "On-Site Assessment",
-    accent: "#dc2626",
-    lightBg: "rgba(220,38,38,0.07)",
-    items: [
-      "Face-to-face interviews with your hiring team",
-      "Physical competency & skill testing",
-      "Professional qualification exams",
-      "Trade-specific assessments & real-time evaluation",
-    ],
+    category: "abroad",
+    code: "04",
+    icon: Globe,
+    title: "Overseas Recruitment",
+    tagline: "Sourced abroad, documented before departure",
+    description:
+      "Access to talent pools across Asia, Africa, Europe and the Middle East, with medical fitness and visa paperwork cleared before departure.",
+    features: ["28+ approved source countries", "Visa & PDOS assistance", "Medical & documentation handling"],
   },
   {
-    icon: Zap,
-    title: "Immediate Training & Deployment",
-    accent: "#2563eb",
-    lightBg: "rgba(37,99,235,0.07)",
-    items: [
-      "Post-selection on-site training programs",
-      "Pre-departure orientation",
-      "Visa & documentation processing",
-      "Rapid deployment to Qatar (25–30 days)",
-    ],
+    category: "abroad",
+    code: "05",
+    icon: Megaphone,
+    title: "Mass Recruitment Campaigns",
+    tagline: "On-site interviews, trade tests, same-day offers",
+    isNew: true,
+    description:
+      "We run interviews where candidates are: face-to-face rounds and trade tests on-site, offers made the same day, deployment in 25–30 days.",
+    features: ["On-site interviews & trade tests", "500–5,000+ per campaign", "25–30 day deployment"],
+  },
+  {
+    category: "abroad",
+    code: "06",
+    icon: Search,
+    title: "Executive Search",
+    tagline: "Senior hires, sourced without a job posting",
+    description:
+      "Confidential headhunting for senior and C-suite roles, reaching passive candidates through direct outreach rather than an open listing.",
+    features: ["Passive candidate outreach", "Psychometric assessment", "Full confidentiality"],
   },
 ];
 
-const MASS_WHY = [
-  "See candidates in their working environment",
-  "Assess practical skills firsthand",
-  "Reduce hiring risk with direct evaluation",
-  "Build cultural fit before deployment",
-  "Faster decision-making with your team present",
-  "Bulk hiring with quality assurance",
-];
+const CATEGORIES = {
+  local: { name: "Recruitment within Kuwait", caption: "Filled from the local market", color: BRAND.navy },
+  abroad: { name: "Recruitment from abroad", caption: "Sourced from 28+ countries", color: BRAND.gold },
+};
 
-const MASS_STEPS = [
-  { icon: HeartHandshake, label: "Consultation",       desc: "Define needs, countries & timeline" },
-  { icon: Search,          label: "Sourcing",           desc: "500–5,000+ pre-qualified candidates" },
-  { icon: Mic2,            label: "Interview Campaign", desc: "On-site interviews & trade tests" },
-  { icon: Target,          label: "Selection",          desc: "Real-time decisions, immediate offers" },
-  { icon: ClipboardList,   label: "Training",           desc: "On-site skill enhancement & orientation" },
-  { icon: Plane,           label: "Deployment",         desc: "Fast-track docs & visa processing" },
-  { icon: Globe,           label: "Support",            desc: "Ongoing HR support post-deployment" },
-];
-
-const MASS_COUNTRIES = ["India", "Philippines", "Pakistan", "Nepal", "Bangladesh", "Ghana", "Kenya", "Nigeria"];
-
-// ─── Sub-components ──────────────────────────────────────────────────────────
-
-function StatCard({ stat, index, total }) {
-  const Icon = stat.icon;
-  const isLast = index === total - 1;
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col items-start gap-3 flex-1 min-w-0"
-      style={{
-        paddingLeft: index === 0 ? 0 : "1.5rem",
-        paddingRight: isLast ? 0 : "1.5rem",
-        borderRight: isLast ? "none" : "1px solid #e5e7eb",
-      }}
-    >
-      <div className="w-10 h-10 rounded-xl bg-[#154895]/10 flex items-center justify-center flex-shrink-0">
-        <Icon size={18} className="text-[#154895]" />
-      </div>
-      <div className="min-w-0">
-        <p className="text-4xl font-bold text-[#0f1929] font-serif leading-none mb-1">
-          {stat.value}
-        </p>
-        <p className="text-xs uppercase tracking-widest text-gray-400 font-medium leading-snug">
-          {stat.label}
-        </p>
-      </div>
-    </motion.div>
-  );
-}
+// ─── Service card ────────────────────────────────────────────────────────────
 
 function ServiceCard({ service, index }) {
-  const [hovered, setHovered] = useState(false);
   const Icon = service.icon;
+  const accent = CATEGORIES[service.category].color;
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ delay: index * 0.09, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-      className="group relative bg-white border border-gray-100 rounded-2xl overflow-hidden cursor-pointer"
-      style={{
-        boxShadow: hovered
-          ? `0 32px 64px -12px rgba(0,0,0,0.12), 0 0 0 1px ${service.accent}22`
-          : "0 1px 4px rgba(0,0,0,0.04)",
-        transform: hovered ? "translateY(-6px)" : "translateY(0)",
-        transitionProperty: "box-shadow, transform",
-        transitionDuration: "0.5s",
-        transitionTimingFunction: "cubic-bezier(0.22,1,0.36,1)",
-      }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.45, delay: (index % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      className="h-full rounded-2xl p-5 sm:p-6 lg:p-6 xl:p-7 border flex flex-col bg-white shadow-sm hover:shadow-md transition-shadow duration-200"
+      style={{ borderColor: "rgba(13,42,86,0.1)" }}
     >
-      {/* Animated top gradient stripe */}
-      <motion.div
-        className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${service.gradient}`}
-        initial={{ scaleX: 0, transformOrigin: "left" }}
-        animate={{ scaleX: hovered ? 1 : 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      />
-
-      {/* Hover background wash */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: service.accentLight }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: hovered ? 0.5 : 0 }}
-        transition={{ duration: 0.4 }}
-      />
-
-      <div className="relative z-10 p-8 flex flex-col h-full">
-        <div className="flex items-start justify-between mb-6">
-          {/* Icon box */}
-          <motion.div
-            className="w-14 h-14 rounded-2xl flex items-center justify-center"
-            style={{ background: service.accentLight }}
-            animate={{ scale: hovered ? 1.1 : 1, rotate: hovered ? -5 : 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Icon size={24} style={{ color: service.accent }} />
-          </motion.div>
-
-          {/* Ghost number OR "NEW" badge */}
-          {service.badge ? (
+      <div className="flex items-start justify-between mb-4 lg:mb-5">
+        <span
+          className="w-10 h-10 lg:w-11 lg:h-11 xl:w-12 xl:h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+          style={{ background: `${accent}12` }}
+        >
+          <Icon className="w-[18px] h-[18px] lg:w-5 lg:h-5 xl:w-[22px] xl:h-[22px]" strokeWidth={1.8} style={{ color: accent }} />
+        </span>
+        <div className="flex items-center gap-2">
+          {service.isNew && (
             <span
-              className="text-[11px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full"
-              style={{
-                background: `${service.accent}14`,
-                color: service.accent,
-                border: `1px solid ${service.accent}30`,
-              }}
+              className="text-[10px] lg:text-[11px] xl:text-[12px] font-bold px-2 py-[2px] lg:px-2.5 lg:py-[3px] rounded-full uppercase tracking-wider"
+              style={{ background: `${BRAND.gold}18`, color: BRAND.gold }}
             >
-              {service.badge}
-            </span>
-          ) : (
-            <span
-              className="text-5xl font-bold font-serif leading-none"
-              style={{ color: `${service.accent}14` }}
-            >
-              {service.id}
+              New
             </span>
           )}
+          <span
+            className="font-mono text-[11px] lg:text-[12px] xl:text-[13px] font-medium"
+            style={{ color: "rgba(13,42,86,0.35)" }}
+          >
+            {service.code}
+          </span>
         </div>
-
-        <p
-          className="text-[11px] font-semibold uppercase tracking-widest mb-2"
-          style={{ color: service.accent }}
-        >
-          {service.tagline}
-        </p>
-
-        <h3
-          className="text-[21px] font-bold text-gray-900 mb-3 leading-snug font-serif transition-colors duration-300"
-          style={{ color: hovered ? service.accent : undefined }}
-        >
-          {service.title}
-        </h3>
-
-        <p className="text-sm text-gray-500 leading-relaxed mb-6">
-          {service.description}
-        </p>
-
-        <ul className="space-y-2 mb-6">
-          {service.features.map((feat) => (
-            <li key={feat} className="flex items-center gap-2.5 text-sm text-gray-600">
-              <CheckCircle2 size={14} style={{ color: service.accent, flexShrink: 0 }} />
-              {feat}
-            </li>
-          ))}
-        </ul>
-
-        {/* "Learn More" — revealed on hover */}
-        <motion.a
-          href={service.href || "#"}
-          className="flex items-center gap-2 text-sm font-semibold mt-auto"
-          style={{ color: service.accent }}
-          initial={{ opacity: 0, x: -8 }}
-          animate={{ opacity: hovered ? 1 : 0, x: hovered ? 0 : -8 }}
-          transition={{ duration: 0.3 }}
-        >
-          Learn More
-          <ArrowUpRight size={14} />
-        </motion.a>
       </div>
+
+      <h3 className="font-bold text-[16px] lg:text-[18px] xl:text-[20px] text-gray-900 mb-1.5 leading-snug font-playfair">
+        {service.title}
+      </h3>
+      <p
+        className="text-[12.5px] lg:text-[13.5px] xl:text-[14.5px] font-semibold mb-3 leading-snug"
+        style={{ color: accent }}
+      >
+        {service.tagline}
+      </p>
+      <p className="text-[13px] lg:text-[14px] xl:text-[15px] text-gray-500 leading-relaxed mb-5 flex-grow">
+        {service.description}
+      </p>
+
+      <ul
+        className="mt-auto flex flex-col gap-2 lg:gap-2.5 pt-4 lg:pt-5 border-t"
+        style={{ borderColor: "rgba(13,42,86,0.08)" }}
+      >
+        {service.features.map((f) => (
+          <li
+            key={f}
+            className="flex items-start gap-2.5 text-[12.5px] lg:text-[13.5px] xl:text-[14.5px] text-gray-600 leading-snug"
+          >
+            <Check
+              className="w-[13px] h-[13px] lg:w-[15px] lg:h-[15px] xl:w-4 xl:h-4"
+              style={{ color: accent, flexShrink: 0, marginTop: "3px" }}
+            />
+            <span>{f}</span>
+          </li>
+        ))}
+      </ul>
     </motion.div>
   );
 }
 
-// ─── Mass Recruitment Detail Section ─────────────────────────────────────────
+// ─── Category group ──────────────────────────────────────────────────────────
 
-function MassRecruitmentSection() {
+function CategoryGroup({ categoryKey }) {
+  const cat = CATEGORIES[categoryKey];
+  const items = SERVICES.filter((s) => s.category === categoryKey);
+
   return (
-    <div id="mass-recruitment" className="mt-24 sm:mt-32">
-
-      {/* ── Section header ─────────────────────────────────────── */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-12"
+    <div className="mb-10 lg:mb-12 xl:mb-14 last:mb-0">
+      <div
+        className="flex items-baseline justify-between gap-4 pb-3 lg:pb-4 mb-5 lg:mb-6 border-b"
+        style={{ borderColor: "rgba(13,42,86,0.1)" }}
       >
-        {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2 mb-5 rounded-full px-4 py-[7px] border text-[12px] font-bold uppercase tracking-widest"
-          style={{ background: "rgba(220,38,38,0.06)", borderColor: "rgba(220,38,38,0.18)", color: "#dc2626" }}>
-          <span className="w-[6px] h-[6px] rounded-full flex-shrink-0 bg-[#dc2626]"
-            style={{ animation: "pulse-mass 2s ease-in-out infinite" }} />
-          Mass Recruitment Campaigns
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-end">
-          <div>
-            <h2 className="font-serif text-[clamp(26px,3.8vw,48px)] font-bold text-[#0f1929] leading-[1.1] mb-4">
-              On-Site Recruitment Campaigns:{" "}
-              <span className="text-[#154895] italic">Where Talent Meets Your Team</span>
-            </h2>
-            <p className="text-[14px] sm:text-base text-gray-500 leading-relaxed font-light max-w-lg">
-              Over 100 successful mass recruitment campaigns across Asia & Africa.
-              We bring interviews to you — or bring you directly to the talent.
-            </p>
-          </div>
-
-          {/* Mini stat strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3">
-            {MASS_STATS.map(({ value, label, color }) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="rounded-[16px] p-4 flex flex-col gap-1 border"
-                style={{ background: `${color}06`, borderColor: `${color}18` }}
-              >
-                <span className="font-bold leading-none text-[26px] sm:text-[30px] font-serif"
-                  style={{ color }}>
-                  {value}
-                </span>
-                <span className="text-[10px] uppercase tracking-widest font-semibold text-gray-400">
-                  {label}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* ── Dark hero band ─────────────────────────────────────── */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative rounded-2xl overflow-hidden mb-10"
-        style={{ background: "linear-gradient(135deg, #0f1929 0%, #154895 60%, #1a3a7a 100%)" }}
-      >
-        {/* dot grid */}
-        <div className="absolute inset-0 opacity-[0.045]"
-          style={{ backgroundImage: "radial-gradient(circle, white 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
-        {/* red glow */}
-        <div className="absolute -bottom-16 -right-16 w-64 h-64 rounded-full opacity-20"
-          style={{ background: "radial-gradient(circle, #dc2626, transparent 70%)" }} />
-
-        <div className="relative z-10 px-7 py-9 sm:p-10 grid sm:grid-cols-3 gap-6">
-          {MASS_OFFERINGS.map(({ icon: Icon, title, accent, lightBg, items }) => (
-            <div key={title} className="flex flex-col gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-[9px] flex items-center justify-center flex-shrink-0"
-                  style={{ background: "rgba(255,255,255,0.1)" }}>
-                  <Icon size={16} color="#fff" strokeWidth={1.8} />
-                </div>
-                <h4 className="text-[13px] font-bold text-white leading-snug">{title}</h4>
-              </div>
-              <ul className="flex flex-col gap-2">
-                {items.map(item => (
-                  <li key={item} className="flex items-start gap-2 text-[12.5px] leading-snug"
-                    style={{ color: "rgba(255,255,255,0.7)" }}>
-                    <CheckCircle size={12} color={accent} className="flex-shrink-0 mt-[2px]" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* ── Two-column: Why on-site + Track record ────────────── */}
-      <div className="grid lg:grid-cols-2 gap-6 mb-10">
-
-        {/* Why on-site */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="bg-white border border-gray-100 rounded-2xl p-7 sm:p-8"
-          style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}
-        >
-          <h3 className="font-serif text-[18px] font-bold text-[#0f1929] mb-5">
-            Why On-Site Campaigns?
+        <div className="flex items-baseline gap-2.5 lg:gap-3">
+          <span className="w-2 h-2 lg:w-2.5 lg:h-2.5 rounded-full flex-shrink-0" style={{ background: cat.color }} />
+          <h3 className="font-bold text-[18px] sm:text-[20px] lg:text-[22px] xl:text-[26px] text-gray-900 font-playfair">
+            {cat.name}
           </h3>
-          <ul className="grid sm:grid-cols-2 gap-3">
-            {MASS_WHY.map(reason => (
-              <li key={reason} className="flex items-start gap-2.5 text-[13px] text-gray-600 leading-snug">
-                <CheckCircle2 size={14} className="text-[#154895] flex-shrink-0 mt-[2px]" />
-                {reason}
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-
-        {/* Track record */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="bg-white border border-gray-100 rounded-2xl p-7 sm:p-8"
-          style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}
-        >
-          <h3 className="font-serif text-[18px] font-bold text-[#0f1929] mb-5">
-            Our Track Record
-          </h3>
-
-          {/* Country chips */}
-          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
-            Active source countries
-          </p>
-          <div className="flex flex-wrap gap-[6px] mb-5">
-            {MASS_COUNTRIES.map(c => (
-              <span key={c}
-                className="text-[10.5px] font-semibold px-2.5 py-[4px] rounded-full uppercase tracking-wide"
-                style={{ background: "rgba(21,72,149,0.06)", color: "#154895", border: "1px solid rgba(21,72,149,0.14)" }}>
-                {c}
-              </span>
-            ))}
-            <span className="text-[10.5px] font-bold px-1 py-[4px]" style={{ color: "#dc2626" }}>+ more</span>
-          </div>
-
-          {/* Record bullets */}
-          <ul className="flex flex-col gap-3">
-            {[
-              "100+ successful campaigns executed",
-              "50,000+ candidates interviewed & assessed",
-              "98%+ client placement success rate",
-              "Construction, Hospitality, Healthcare, Retail & more",
-            ].map(item => (
-              <li key={item} className="flex items-start gap-2.5 text-[13px] text-gray-600 leading-snug">
-                <CheckCircle2 size={14} className="text-[#dc2626] flex-shrink-0 mt-[2px]" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </motion.div>
+        </div>
+        <span className="hidden sm:block text-[12px] lg:text-[13px] xl:text-[14px] text-gray-400 font-medium">
+          {cat.caption}
+        </span>
       </div>
 
-      {/* ── How It Works ─────────────────────────────────────── */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-10"
-      >
-        <div className="flex items-center gap-3 mb-6">
-          <ArrowRight size={15} className="text-[#154895]" />
-          <span className="text-xs font-bold uppercase tracking-widest text-gray-400">
-            How It Works — 7 Steps from Brief to Boots on Ground
-          </span>
-        </div>
-
-        {/* 1-col mobile → 2-col sm → 7-col lg */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
-          {MASS_STEPS.map(({ icon: Icon, label, desc }, i) => (
-            <motion.div
-              key={label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="relative bg-white border border-gray-100 rounded-xl p-4 flex sm:flex-row lg:flex-col items-start lg:items-center gap-3 lg:text-center"
-              style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}
-            >
-              {/* Step number */}
-              <span className="absolute top-2.5 right-3 text-[10px] font-black font-serif"
-                style={{ color: i % 2 === 0 ? "#154895" : "#dc2626" }}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-
-              <div className="w-9 h-9 rounded-[9px] flex items-center justify-center flex-shrink-0"
-                style={{ background: i % 2 === 0 ? "rgba(21,72,149,0.08)" : "rgba(220,38,38,0.08)" }}>
-                <Icon size={15} color={i % 2 === 0 ? "#154895" : "#dc2626"} strokeWidth={1.8} />
-              </div>
-
-              <div className="flex-1 lg:flex-none min-w-0">
-                <p className="text-[12px] font-bold text-gray-800 mb-[2px] leading-tight pr-6 lg:pr-0">{label}</p>
-                <p className="text-[10.5px] text-gray-400 leading-snug">{desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* ── Mass Recruitment CTA strip ───────────────────────── */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-xl overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-5 px-7 py-6"
-        style={{ background: "linear-gradient(90deg, rgba(21,72,149,0.06) 0%, rgba(220,38,38,0.04) 100%)", border: "1px solid rgba(21,72,149,0.1)" }}
-      >
-        <div>
-          <p className="font-bold text-[#0f1929] text-[15px] mb-1">Ready to launch your campaign?</p>
-          <p className="text-[13px] text-gray-500">Tell us your headcount, industry & timeline — we handle the rest.</p>
-        </div>
-        <div className="flex flex-wrap gap-3 flex-shrink-0">
-          <a href="/services/mass"
-            className="inline-flex items-center gap-2 text-[13px] font-bold px-5 py-2.5 rounded-xl transition-all hover:-translate-y-[1px]"
-            style={{ background: "#154895", color: "#fff", boxShadow: "0 2px 12px rgba(21,72,149,0.25)" }}>
-            View Full Details <ArrowRight size={13} />
-          </a>
-          <a href="/contact"
-            className="inline-flex items-center gap-2 text-[13px] font-bold px-5 py-2.5 rounded-xl border transition-all hover:bg-white"
-            style={{ borderColor: "rgba(21,72,149,0.2)", color: "#154895" }}>
-            Get in Touch
-          </a>
-        </div>
-      </motion.div>
-
-      {/* Keyframe for eyebrow pulse */}
-      <style>{`
-        @keyframes pulse-mass {
-          0%, 100% { transform: scale(1); opacity: 1; }
-          50%       { transform: scale(1.5); opacity: 0.6; }
-        }
-      `}</style>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 xl:gap-7">
+        {items.map((service, i) => (
+          <ServiceCard key={service.code} service={service} index={i} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -626,176 +1184,105 @@ function MassRecruitmentSection() {
 // ─── Main Section ────────────────────────────────────────────────────────────
 
 export default function ServicesSection() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
   return (
-    <section ref={sectionRef} className="relative py-20 sm:py-32 bg-[#f8f7f4] overflow-hidden">
-      {/* Ambient background glows — unchanged */}
-      <div
-        className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(21,72,149,0.04) 0%, transparent 70%)",
-          transform: "translate(30%, -30%)",
-        }}
-      />
-      <div
-        className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, rgba(230,34,36,0.04) 0%, transparent 70%)",
-          transform: "translate(-30%, 30%)",
-        }}
-      />
+    <section className="relative py-12 sm:py-16 lg:py-20 xl:py-24 bg-white">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+        .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+      `}</style>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
-
-        {/* ── Section header (unchanged) ──────────────────────── */}
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mb-16 sm:mb-20 items-end">
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 mb-6 rounded-full px-4 py-[7px] border text-[12px] font-bold uppercase tracking-widest"
-              style={{
-                background: "rgba(21,72,149,0.06)",
-                borderColor: "rgba(21,72,149,0.14)",
-                color: "#154895",
-              }}
-            >
-              <span className="w-[6px] h-[6px] rounded-full flex-shrink-0" style={{ background: "#e62224" }} />
-              Our Services
-            </motion.div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif text-[clamp(32px,4vw,56px)] font-bold text-[#0f1929] leading-[1.1] mb-5"
-            >
-              Complete Recruitment Solutions
-              <br />
-              <span className="text-[#154895] italic">for Every Industry</span>
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.18, duration: 0.6 }}
-              className="text-[14px] sm:text-base text-gray-500 leading-relaxed max-w-md font-light"
-            >
-              From executive headhunting to mass overseas deployment — we
-              connect ambitious organisations with the right people, at the
-              right time, anywhere in the world.
-            </motion.p>
-          </div>
-
-          {/* Stats (unchanged) */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.25, duration: 0.6 }}
+      <div className="max-w-[1240px] xl:max-w-[1320px] 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+        {/* ── Header ────────────────────────────────────────────────────── */}
+        <div className="max-w-[600px] lg:max-w-[720px] xl:max-w-[780px] mb-8 sm:mb-10 lg:mb-12">
+          <p
+            className="text-[12px] lg:text-[13px] xl:text-[14px] font-bold uppercase tracking-wider mb-2.5"
+            style={{ color: BRAND.royal }}
           >
-            {/* Mobile 2-col grid */}
-            <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:hidden">
-              {stats.map((stat, i) => {
-                const Icon = stat.icon;
-                return (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex flex-col items-start gap-3"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#154895]/10 flex items-center justify-center flex-shrink-0">
-                      <Icon size={18} className="text-[#154895]" />
-                    </div>
-                    <div>
-                      <p className="text-4xl font-bold text-[#0f1929] font-serif leading-none mb-1">{stat.value}</p>
-                      <p className="text-xs uppercase tracking-widest text-gray-400 font-medium leading-snug">{stat.label}</p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            {/* Desktop divider-separated row */}
-            <div className="hidden sm:flex flex-row items-start">
-              {stats.map((stat, i) => (
-                <StatCard key={stat.label} stat={stat} index={i} total={stats.length} />
-              ))}
-            </div>
-          </motion.div>
+            Our services
+          </p>
+          <h2
+            className="font-black text-gray-900 leading-tight tracking-tight mb-4 font-playfair"
+            style={{ fontSize: "clamp(26px, 3.2vw, 46px)" }}
+          >
+            Where does your next hire come from?
+          </h2>
+          <p className="text-[14px] lg:text-[15.5px] xl:text-[17px] leading-relaxed text-gray-500">
+            Some roles are filled from Kuwait's own market. Others are sourced
+            from 28 countries and flown in. Every service below runs through
+            the same team, from first interview to first day.
+          </p>
         </div>
 
-        {/* ── Services grid (updated cards, same layout) ──────── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
-          {services.map((service, i) => (
-            <ServiceCard key={service.id} service={service} index={i} />
+        {/* ── Stat strip ────────────────────────────────────────────────── */}
+        <div
+          className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 mb-10 lg:mb-12 pb-8 lg:pb-10 border-b"
+          style={{ borderColor: "rgba(13,42,86,0.08)" }}
+        >
+          {STATS.map((s) => (
+            <div key={s.label} className="flex items-baseline gap-2.5">
+              <span
+                className="font-black text-[24px] sm:text-[28px] lg:text-[32px] xl:text-[38px] leading-none font-playfair"
+                style={{ color: BRAND.navy }}
+              >
+                {s.value}
+              </span>
+              <span className="text-[11px] lg:text-[12px] xl:text-[13px] text-gray-400 font-semibold uppercase tracking-wider">
+                {s.label}
+              </span>
+            </div>
           ))}
         </div>
 
-        {/* ── Mass Recruitment detailed section ───────────────── */}
-        {/* <MassRecruitmentSection /> */}
+        {/* ── Service catalog ──────────────────────────────────────────── */}
+        <CategoryGroup categoryKey="local" />
+        <CategoryGroup categoryKey="abroad" />
 
-        {/* ── CTA Banner (unchanged) ──────────────────────────── */}
+        {/* ── Closing panel ─────────────────────────────────────────────── */}
         <motion.div
-          initial={{ opacity: 0, y: 32 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-2xl overflow-hidden bg-[#0f1929] mt-16 sm:mt-24"
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 lg:mt-10 rounded-2xl p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col md:flex-row items-center justify-between gap-6 lg:gap-10"
+          style={{ background: BRAND.navyDark }}
         >
-          <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full pointer-events-none"
-            style={{ background: "rgba(21,72,149,0.2)" }} />
-          <div className="absolute -bottom-16 right-32 w-48 h-48 rounded-full pointer-events-none"
-            style={{ background: "rgba(230,34,36,0.15)" }} />
-          <div className="absolute top-1/2 left-1/3 w-96 h-96 rounded-full -translate-y-1/2 pointer-events-none"
-            style={{ background: "rgba(21,72,149,0.06)" }} />
+          <div className="text-center md:text-left max-w-lg lg:max-w-xl xl:max-w-2xl">
+            <p
+              className="font-black text-white leading-tight mb-3 font-playfair"
+              style={{ fontSize: "clamp(20px, 2.4vw, 30px)" }}
+            >
+              Tell us the headcount. We'll find the route.
+            </p>
+            <p
+              className="text-[13.5px] lg:text-[15px] xl:text-[16px] leading-relaxed"
+              style={{ color: "rgba(255,255,255,0.65)" }}
+            >
+              One executive or a thousand skilled workers, local or overseas
+              — we'll map the fastest compliant path to your first day of coverage.
+            </p>
+          </div>
 
-          <div className="relative z-10 px-6 py-10 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="max-w-xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/80 mb-4">
-                Start Today
-              </p>
-              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-snug mb-4">
-                Ready to build your
-                <br />
-                <span className="text-[#1a5ab8] italic">ideal workforce?</span>
-              </h3>
-              <p className="text-[13px] sm:text-sm text-white/75 leading-relaxed font-light">
-                Our recruitment specialists are on hand to craft a tailored
-                manpower strategy for your business — whether you need one
-                executive or a thousand skilled workers, locally or overseas.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto flex-shrink-0">
-             <motion.button
-      whileHover={{ scale: 1.03 }}
-      whileTap={{ scale: 0.97 }}
-      onClick={() => navigate("/contact")}
-      className="flex items-center justify-center gap-2.5 bg-white text-[#134a93] px-6 sm:px-8 py-4 rounded-xl text-sm font-semibold tracking-wide hover:bg-gray-100 transition-colors duration-200 w-full sm:w-auto"
-    >
-      Get a Free Consultation
-      <ChevronRight size={16} />
-    </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex items-center justify-center gap-2.5 bg-white/10 text-white border border-white/20 px-6 sm:px-8 py-4 rounded-xl text-sm font-semibold tracking-wide hover:bg-white/15 transition-colors duration-200 w-full sm:w-auto"
-              >
-                Download Company Profile
-                <ArrowUpRight size={15} />
-              </motion.button>
-            </div>
+          <div className="flex flex-col sm:flex-row items-center gap-3 lg:gap-4 flex-shrink-0 w-full md:w-auto">
+            <motion.button
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => navigate("/contact")}
+              className="inline-flex items-center justify-center gap-2 text-[13px] lg:text-[14px] xl:text-[15px] font-bold px-5 py-3 lg:px-6 lg:py-3.5 xl:px-7 xl:py-4 rounded-xl w-full sm:w-auto shadow-md transition-all duration-200"
+              style={{ background: BRAND.gold, color: BRAND.navyDark }}
+            >
+              Get a free consultation
+              <ArrowRight className="w-[14px] h-[14px] lg:w-4 lg:h-4" />
+            </motion.button>
+            <button
+              className="inline-flex items-center justify-center gap-2 text-[13px] lg:text-[14px] xl:text-[15px] font-semibold px-5 py-3 lg:px-6 lg:py-3.5 xl:px-7 xl:py-4 rounded-xl border w-full sm:w-auto text-white hover:bg-white/5 transition-colors duration-200"
+              style={{ borderColor: "rgba(255,255,255,0.2)" }}
+            >
+              Download company profile
+            </button>
           </div>
         </motion.div>
-
       </div>
     </section>
   );

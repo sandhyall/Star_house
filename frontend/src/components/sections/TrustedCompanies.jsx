@@ -371,7 +371,7 @@ export default function TrustedCompanies() {
                 Trusted Partners
               </h3>
               <p className="text-[11.5px] text-gray-400">
-                Corporate clients deployment network across Qatar
+                Corporate clients deployment network across Kuwait
               </p>
             </div>
           </motion.div>
@@ -388,7 +388,7 @@ export default function TrustedCompanies() {
             <span className="w-px h-6 bg-[#154895]/10" />
             <StatChip value="20K+" label="Staff Deployed" delay={0.16} />
             <span className="w-px h-6 bg-[#154895]/10" />
-            <StatChip value="7+ Yrs" label="Qatar Leadership" delay={0.2} />
+            <StatChip value="7+ Yrs" label="Kuwait Leadership" delay={0.2} />
           </motion.div>
 
           {/* Right Action Button */}

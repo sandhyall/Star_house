@@ -1,5 +1,460 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+// // import { motion, useScroll, useTransform } from "framer-motion";
+// // import { useRef } from "react";
+// // import {
+// //   ClipboardList, Search, UserCheck,
+// //   MessageSquare, CheckSquare, HeartHandshake,
+// //   ArrowRight, Clock, BadgeCheck, UserCog,
+// // } from "lucide-react";
+// // import Container from "../ui/Container";
+// // import SectionHeading from "../ui/SectionHeading";
+// // import { useNavigate } from "react-router-dom";
+
+// // // ─── Data ────────────────────────────────────────────────────────────────────
+
+// // const PHASES = {
+// //   groundwork: { label: "Phase 1", name: "Groundwork", color: "#12233F" },
+// //   outcome: { label: "Phase 2", name: "Client-facing", color: "#8A6A18" },
+// // };
+
+// // const STEPS = [
+// //   {
+// //     code: "CP-01",
+// //     phase: "groundwork",
+// //     icon: ClipboardList,
+// //     title: "Requirement Analysis",
+// //     description: "In-depth consultation to understand job roles, skills, culture fit, and timelines.",
+// //   },
+// //   {
+// //     code: "CP-02",
+// //     phase: "groundwork",
+// //     icon: Search,
+// //     title: "Candidate Sourcing",
+// //     description: "Leveraging our database and active global networks to identify best-matched candidates.",
+// //   },
+// //   {
+// //     code: "CP-03",
+// //     phase: "groundwork",
+// //     icon: UserCheck,
+// //     title: "Screening & Vetting",
+// //     description: "Rigorous background checks, skills assessments, and reference verification for every shortlist.",
+// //   },
+// //   {
+// //     code: "CP-04",
+// //     phase: "outcome",
+// //     icon: MessageSquare,
+// //     title: "Structured Interviews",
+// //     description: "We coordinate and facilitate structured interview rounds between clients and top candidates.",
+// //   },
+// //   {
+// //     code: "CP-05",
+// //     phase: "outcome",
+// //     icon: CheckSquare,
+// //     title: "Placement",
+// //     description: "Seamless onboarding including documentation, visa processing, and relocation assistance.",
+// //   },
+// //   {
+// //     code: "CP-06",
+// //     phase: "outcome",
+// //     icon: HeartHandshake,
+// //     title: "Follow-Up",
+// //     description: "Post-placement monitoring to ensure long-term success for both employers and employees.",
+// //   },
+// // ];
+
+// // const GUARANTEES = [
+// //   { icon: Clock, text: "7–14 day avg. time-to-fill" },
+// //   { icon: BadgeCheck, text: "Replacement guarantee" },
+// //   { icon: UserCog, text: "Dedicated account manager" },
+// // ];
+
+// // // ─── Stamp node ──────────────────────────────────────────────────────────────
+
+// // function StampNode({ step, index }) {
+// //   const Icon = step.icon;
+// //   const color = PHASES[step.phase].color;
+// //   return (
+// //     <motion.div
+// //       initial={{ opacity: 0, scale: 0.7 }}
+// //       whileInView={{ opacity: 1, scale: 1 }}
+// //       viewport={{ once: true, margin: "-40px" }}
+// //       transition={{ duration: 0.45, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+// //       className="relative w-[74px] h-[74px] rounded-full flex items-center justify-center flex-shrink-0 bg-[#EFF1F5]"
+// //       style={{ border: `2px dashed ${color}55` }}
+// //     >
+// //       <div
+// //         className="w-[58px] h-[58px] rounded-full flex flex-col items-center justify-center bg-white"
+// //         style={{ border: `1.5px solid ${color}` }}
+// //       >
+// //         <Icon size={17} strokeWidth={1.8} style={{ color }} />
+// //         <span
+// //           className="font-['JetBrains_Mono'] text-[9px] font-semibold tracking-wide mt-0.5"
+// //           style={{ color }}
+// //         >
+// //           {step.code}
+// //         </span>
+// //       </div>
+// //     </motion.div>
+// //   );
+// // }
+
+// // // ─── Content block ───────────────────────────────────────────────────────────
+
+// // function StepContent({ step, align }) {
+// //   const color = PHASES[step.phase].color;
+// //   return (
+// //     <div className={align === "right" ? "lg:text-right" : "lg:text-left"}>
+// //       <p
+// //         className="font-['JetBrains_Mono'] text-[10px] tracking-widest uppercase mb-1.5"
+// //         style={{ color }}
+// //       >
+// //         {PHASES[step.phase].label}
+// //       </p>
+// //       <h3 className="font-['Fraunces'] font-semibold text-[19px] sm:text-[21px] text-[#0B1220] mb-1.5 leading-snug">
+// //         {step.title}
+// //       </h3>
+// //       <p className="text-[13.5px] text-[#5B6472] leading-relaxed max-w-sm lg:max-w-none lg:ml-0" style={align === "right" ? { marginLeft: "auto" } : {}}>
+// //         {step.description}
+// //       </p>
+// //     </div>
+// //   );
+// // }
+
+// // // ─── Main Section ────────────────────────────────────────────────────────────
+
+// // export default function RecruitmentProcessSection() {
+// //   const navigate = useNavigate();
+// //   const sectionRef = useRef(null);
+// //   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
+// //   const lineScaleY = useTransform(scrollYProgress, [0.08, 0.75], [0, 1]);
+
+// //   return (
+// //     <section ref={sectionRef} className="relative py-20 sm:py-28 bg-[#EFF1F5] overflow-hidden">
+// //       <style>{`
+// //         @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+// //       `}</style>
+
+// //       <Container className="relative z-10">
+// //         <SectionHeading
+// //           tag="How We Work"
+// //           title={<>The Checkpoint <span className="text-[#12233F]">Trail</span></>}
+// //           subtitle="Six checkpoints, two phases — from the first consultation to the follow-up call, every hire moves through the same route."
+// //         />
+
+// //         {/* ── Desktop zigzag spine ─────────────────────────────────────── */}
+// //         <div className="relative mt-16 hidden lg:block">
+// //           <div className="absolute left-1/2 top-2 bottom-2 w-px -translate-x-1/2" style={{ background: "#D7DCE5" }}>
+// //             <motion.div
+// //               className="absolute inset-0 origin-top"
+// //               style={{ background: "#12233F", scaleY: lineScaleY, transformOrigin: "top" }}
+// //             />
+// //           </div>
+
+// //           <div className="flex flex-col gap-14">
+// //             {STEPS.map((step, i) => {
+// //               const isEven = i % 2 === 0;
+// //               return (
+// //                 <div key={step.code} className="grid grid-cols-[1fr_74px_1fr] items-center gap-8">
+// //                   {isEven ? (
+// //                     <>
+// //                       <StepContent step={step} align="right" />
+// //                       <div className="flex justify-center relative z-10">
+// //                         <StampNode step={step} index={i} />
+// //                       </div>
+// //                       <div />
+// //                     </>
+// //                   ) : (
+// //                     <>
+// //                       <div />
+// //                       <div className="flex justify-center relative z-10">
+// //                         <StampNode step={step} index={i} />
+// //                       </div>
+// //                       <StepContent step={step} align="left" />
+// //                     </>
+// //                   )}
+// //                 </div>
+// //               );
+// //             })}
+// //           </div>
+// //         </div>
+
+// //         {/* ── Mobile / tablet rail list ────────────────────────────────── */}
+// //         <div className="mt-14 lg:hidden">
+// //           <div className="relative pl-[37px]">
+// //             <div className="absolute left-[36px] top-2 bottom-2 w-px" style={{ background: "#D7DCE5" }} />
+// //             <div className="flex flex-col gap-10">
+// //               {STEPS.map((step, i) => (
+// //                 <div key={step.code} className="relative flex gap-5 items-start">
+// //                   <div className="flex-shrink-0 -ml-[37px]">
+// //                     <StampNode step={step} index={i} />
+// //                   </div>
+// //                   <div className="pt-1">
+// //                     <StepContent step={step} align="left" />
+// //                   </div>
+// //                 </div>
+// //               ))}
+// //             </div>
+// //           </div>
+// //         </div>
+
+// //         {/* ── Clearance panel ──────────────────────────────────────────── */}
+// //         <motion.div
+// //           initial={{ opacity: 0, y: 22 }}
+// //           whileInView={{ opacity: 1, y: 0 }}
+// //           viewport={{ once: true }}
+// //           transition={{ delay: 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+// //           className="mt-16 sm:mt-20 relative rounded-lg overflow-hidden"
+// //           style={{ background: "#12233F" }}
+// //         >
+// //           <div
+// //             className="absolute -top-8 -right-8 w-32 h-32 pointer-events-none"
+// //             style={{
+// //               background: "linear-gradient(135deg, transparent 48%, #C9A227 50%, #8A6A18 100%)",
+// //               clipPath: "polygon(35% 0, 100% 0, 100% 65%)",
+// //             }}
+// //           />
+// //           <div className="relative z-10 px-6 py-8 sm:px-10 sm:py-9 flex flex-col md:flex-row items-center justify-between gap-7">
+// //             <div className="flex items-center gap-4">
+// //               <div
+// //                 className="w-14 h-14 rounded-full flex flex-col items-center justify-center flex-shrink-0"
+// //                 style={{ border: "1.5px dashed #C9A227" }}
+// //               >
+// //                 <span className="font-['Fraunces'] font-semibold text-white text-[15px] leading-none">7–14</span>
+// //                 <span className="font-['JetBrains_Mono'] text-[8px] text-[#C9A227] uppercase mt-0.5">days</span>
+// //               </div>
+// //               <div>
+// //                 <p className="font-['JetBrains_Mono'] text-[10px] tracking-widest text-[#C9A227] uppercase mb-1">
+// //                   Average clearance time
+// //                 </p>
+// //                 <p className="text-[13px] text-white/70">From first brief to signed offer.</p>
+// //               </div>
+// //             </div>
+
+// //             <div className="hidden md:block w-px h-12 bg-white/15" />
+
+// //             <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+// //               {GUARANTEES.map(({ icon: Icon, text }) => (
+// //                 <div key={text} className="flex items-center gap-2">
+// //                   <Icon size={14} strokeWidth={2} className="text-[#C9A227] flex-shrink-0" />
+// //                   <span className="text-[12.5px] text-white/80 whitespace-nowrap">{text}</span>
+// //                 </div>
+// //               ))}
+// //             </div>
+
+// //             <div className="hidden md:block w-px h-12 bg-white/15" />
+
+// //             <motion.button
+// //               whileHover={{ y: -1 }}
+// //               whileTap={{ scale: 0.98 }}
+// //               onClick={() => navigate("/contact")}
+// //               className="group flex items-center justify-center gap-2 bg-[#C9A227] text-[#12233F] text-[13px] font-semibold px-6 py-3 rounded-md transition-colors duration-200 hover:bg-white w-full sm:w-auto flex-shrink-0"
+// //             >
+// //               Start hiring
+// //               <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+// //             </motion.button>
+// //           </div>
+// //         </motion.div>
+// //       </Container>
+// //     </section>
+// //   );
+// // }
+
+
+// import { motion } from "framer-motion";
+// import {
+//   ClipboardList, Search, UserCheck,
+//   MessageSquare, CheckSquare, HeartHandshake,
+//   ArrowRight, Clock, BadgeCheck, UserCog,
+// } from "lucide-react";
+// import Container from "../ui/Container";
+// import SectionHeading from "../ui/SectionHeading";
+// import { useNavigate } from "react-router-dom";
+
+// /* ─── Brand palette (matches Navbar.jsx / Footer.jsx / HeroSection.jsx / StatsSection.jsx / AboutPreviewSection.jsx) ─── */
+// const BRAND = {
+//   navy: "#0d2a56",
+//   navyDark: "#081a38",
+//   royal: "#1d4fa0",
+//   gold: "#d1a125",
+// };
+
+// const STEPS = [
+//   { code: "01", phase: "groundwork", icon: ClipboardList,  title: "Requirement Analysis", description: "In-depth consultation to understand job roles, skills, culture fit, and timelines." },
+//   { code: "02", phase: "groundwork", icon: Search,         title: "Candidate Sourcing",   description: "Leveraging our database and active global networks to identify best-matched candidates." },
+//   { code: "03", phase: "groundwork", icon: UserCheck,      title: "Screening & Vetting",  description: "Rigorous background checks, skills assessments, and reference verification for every shortlist." },
+//   { code: "04", phase: "outcome",    icon: MessageSquare,  title: "Structured Interviews", description: "We coordinate and facilitate structured interview rounds between clients and top candidates." },
+//   { code: "05", phase: "outcome",    icon: CheckSquare,    title: "Placement",            description: "Seamless onboarding including documentation, visa processing, and relocation assistance." },
+//   { code: "06", phase: "outcome",    icon: HeartHandshake, title: "Follow-Up",            description: "Post-placement monitoring to ensure long-term success for both employers and employees." },
+// ];
+
+// const GUARANTEES = [
+//   { icon: Clock, text: "7–14 day avg. time-to-fill" },
+//   { icon: BadgeCheck, text: "Replacement guarantee" },
+//   { icon: UserCog, text: "Dedicated account manager" },
+// ];
+
+// // ─── One step within a phase band ─────────────────────────────────────────
+
+// function StepItem({ step, dark, index }) {
+//   const Icon = step.icon;
+//   const accent = dark ? BRAND.gold : BRAND.navy;
+//   return (
+//     <motion.div
+//       initial={{ opacity: 0, y: 14 }}
+//       whileInView={{ opacity: 1, y: 0 }}
+//       viewport={{ once: true, margin: "-40px" }}
+//       transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+//       className="flex-1 min-w-0"
+//     >
+//       <div className="flex items-center gap-2.5 mb-3">
+//         <Icon size={17} strokeWidth={1.8} style={{ color: accent }} />
+//         <span
+//           className="text-[11px] font-bold tracking-wider"
+//           style={{ color: dark ? "rgba(255,255,255,0.35)" : "rgba(13,42,86,0.35)" }}
+//         >
+//           {step.code}
+//         </span>
+//       </div>
+//       <h3
+//         className={`font-bold text-[15.5px] mb-1.5 leading-snug ${dark ? "text-white" : "text-gray-900"}`}
+//       >
+//         {step.title}
+//       </h3>
+//       <p className={`text-[13px] leading-relaxed ${dark ? "text-white/55" : "text-gray-500"}`}>
+//         {step.description}
+//       </p>
+//     </motion.div>
+//   );
+// }
+
+// // ─── A phase band: numeral + label on the side, steps in a row ────────────
+
+// function PhaseBand({ numeral, label, name, steps, dark }) {
+//   return (
+//     <div
+//       className="rounded-[18px] px-6 py-8 sm:px-9 sm:py-10"
+//       style={{ background: dark ? BRAND.navyDark : "rgba(13,42,86,0.035)" }}
+//     >
+//       <div className="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-10">
+//         {/* Phase marker */}
+//         <div className="flex lg:flex-col items-center lg:items-start gap-3 lg:gap-1 lg:w-[160px] flex-shrink-0">
+//           <span
+//             className="font-black leading-none"
+//             style={{
+//               fontSize: "48px",
+//               fontFamily: "'Playfair Display', Georgia, serif",
+//               color: dark ? BRAND.gold : BRAND.navy,
+//               opacity: dark ? 0.9 : 0.85,
+//             }}
+//           >
+//             {numeral}
+//           </span>
+//           <div>
+//             <p className={`text-[11px] font-bold uppercase tracking-widest ${dark ? "text-white/45" : "text-gray-400"}`}>
+//               {label}
+//             </p>
+//             <p className={`text-[14px] font-bold ${dark ? "text-white" : "text-gray-900"}`}>{name}</p>
+//           </div>
+//         </div>
+
+//         {/* Steps */}
+//         <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 pt-1">
+//           {steps.map((step, i) => (
+//             <StepItem key={step.code} step={step} dark={dark} index={i} />
+//           ))}
+//         </div>
+//       </div>
+//     </div>
+//   );
+// }
+
+// // ─── Main Section ────────────────────────────────────────────────────────────
+
+// export default function RecruitmentProcessSection() {
+//   const navigate = useNavigate();
+//   const groundwork = STEPS.filter((s) => s.phase === "groundwork");
+//   const outcome = STEPS.filter((s) => s.phase === "outcome");
+
+//   return (
+//     <section className="relative py-20 sm:py-28 bg-white">
+//       <style>{`
+//         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+//       `}</style>
+
+//       <Container className="relative z-10">
+//         <SectionHeading
+//           tag="How We Work"
+//           title={<>Two phases, <span style={{ color: BRAND.royal }}>one process</span></>}
+//           subtitle="From the first consultation to the follow-up call, every hire moves through the same six steps."
+//         />
+
+//         <div className="mt-14 flex flex-col gap-4">
+//           <motion.div
+//             initial={{ opacity: 0, y: 16 }}
+//             whileInView={{ opacity: 1, y: 0 }}
+//             viewport={{ once: true, margin: "-60px" }}
+//             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+//           >
+//             <PhaseBand numeral="01" label="Phase 1" name="Groundwork" steps={groundwork} dark={false} />
+//           </motion.div>
+
+//           <motion.div
+//             initial={{ opacity: 0, y: 16 }}
+//             whileInView={{ opacity: 1, y: 0 }}
+//             viewport={{ once: true, margin: "-60px" }}
+//             transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+//           >
+//             <PhaseBand numeral="02" label="Phase 2" name="Client-facing" steps={outcome} dark={true} />
+//           </motion.div>
+//         </div>
+
+//         {/* ── Guarantees strip ─────────────────────────────────────────── */}
+//         <motion.div
+//           initial={{ opacity: 0, y: 16 }}
+//           whileInView={{ opacity: 1, y: 0 }}
+//           viewport={{ once: true }}
+//           transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+//           className="mt-8 rounded-[16px] px-6 py-6 sm:px-9 sm:py-7 flex flex-col md:flex-row items-center justify-between gap-6"
+//           style={{ border: "1px solid rgba(13,42,86,0.1)" }}
+//         >
+//           <div className="flex items-center gap-4">
+//             <div>
+//               <p className="font-black text-[22px] leading-none" style={{ color: BRAND.navy, fontFamily: "'Playfair Display', Georgia, serif" }}>
+//                 7–14 days
+//               </p>
+//               <p className="text-[12.5px] text-gray-400 mt-1">Average time from first brief to signed offer</p>
+//             </div>
+//           </div>
+
+//           <div className="hidden md:block w-px h-10 bg-gray-100" />
+
+//           <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+//             {GUARANTEES.map(({ icon: Icon, text }) => (
+//               <div key={text} className="flex items-center gap-2">
+//                 <Icon size={14} strokeWidth={2} style={{ color: BRAND.royal }} className="flex-shrink-0" />
+//                 <span className="text-[12.5px] text-gray-600 whitespace-nowrap">{text}</span>
+//               </div>
+//             ))}
+//           </div>
+
+//           <div className="hidden md:block w-px h-10 bg-gray-100" />
+
+//           <motion.button
+//             whileHover={{ y: -1 }}
+//             whileTap={{ scale: 0.98 }}
+//             onClick={() => navigate("/contact")}
+//             className="group flex items-center justify-center gap-2 text-[13px] font-bold px-6 py-3 rounded-[10px] transition-colors duration-200 w-full sm:w-auto flex-shrink-0"
+//             style={{ background: BRAND.navy, color: "#fff" }}
+//           >
+//             Start hiring
+//             <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+//           </motion.button>
+//         </motion.div>
+//       </Container>
+//     </section>
+//   );
+// }
+
+import { motion } from "framer-motion";
 import {
   ClipboardList, Search, UserCheck,
   MessageSquare, CheckSquare, HeartHandshake,
@@ -9,224 +464,233 @@ import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 import { useNavigate } from "react-router-dom";
 
+/* ─── Brand palette ─── */
+const BRAND = {
+  navy: "#0d2a56",
+  navyDark: "#081a38",
+  royal: "#1d4fa0",
+  gold: "#d1a125",
+};
+
 const STEPS = [
-  {
-    icon: ClipboardList,
-    step: "01",
-    title: "Requirement Analysis",
-    description: "In-depth consultation to understand job roles, skills, culture fit, and timelines.",
-    bgClass: "group-hover:from-[#154895] group-hover:to-[#0d3270]",
-    barColor: "bg-[#154895]",
-  },
-  {
-    icon: Search,
-    step: "02",
-    title: "Candidate Sourcing",
-    description: "Leveraging our vast database and active global networks to identify best-matched candidates.",
-    bgClass: "group-hover:from-[#1a5ab8] group-hover:to-[#0d3270]",
-    barColor: "bg-[#1a5ab8]",
-  },
-  {
-    icon: UserCheck,
-    step: "03",
-    title: "Screening & Vetting",
-    description: "Rigorous background checks, skills assessments, and reference verification for every shortlist.",
-    bgClass: "group-hover:from-[#1e5cbf] group-hover:to-[#0d3270]",
-    barColor: "bg-[#1e5cbf]",
-  },
-  {
-    icon: MessageSquare,
-    step: "04",
-    title: "Structured Interviews",
-    description: "We coordinate and facilitate structured interview rounds between clients and top candidates.",
-    bgClass: "group-hover:from-[#1565c0] group-hover:to-[#0d3270]",
-    barColor: "bg-[#1565c0]",
-  },
-  {
-    icon: CheckSquare,
-    step: "05",
-    title: "Placement",
-    description: "Seamless onboarding including documentation, visa processing, and relocation assistance.",
-    bgClass: "group-hover:from-[#0f4fa3] group-hover:to-[#0d3270]",
-    barColor: "bg-[#0f4fa3]",
-  },
-  {
-    icon: HeartHandshake,
-    step: "06",
-    title: "Follow-Up",
-    description: "Post-placement monitoring to ensure long-term success for both employers and employees.",
-    bgClass: "group-hover:from-[#0d3f8f] group-hover:to-[#0d3270]",
-    barColor: "bg-[#0d3f8f]",
-  },
+  { code: "01", phase: "groundwork", icon: ClipboardList,  title: "Requirement Analysis", description: "In-depth consultation to understand job roles, skills, culture fit, and timelines." },
+  { code: "02", phase: "groundwork", icon: Search,         title: "Candidate Sourcing",   description: "Leveraging our database and active global networks to identify best-matched candidates." },
+  { code: "03", phase: "groundwork", icon: UserCheck,      title: "Screening & Vetting",  description: "Rigorous background checks, skills assessments, and reference verification for every shortlist." },
+  { code: "04", phase: "outcome",    icon: MessageSquare,  title: "Structured Interviews", description: "We coordinate and facilitate structured interview rounds between clients and top candidates." },
+  { code: "05", phase: "outcome",    icon: CheckSquare,    title: "Placement",            description: "Seamless onboarding including documentation, visa processing, and relocation assistance." },
+  { code: "06", phase: "outcome",    icon: HeartHandshake, title: "Follow-Up",            description: "Post-placement monitoring to ensure long-term success for both employers and employees." },
 ];
 
 const GUARANTEES = [
-  { icon: Clock,     text: "7–14 day avg. time-to-fill" },
-  { icon: BadgeCheck, text: "Replacement guarantee"      },
-  { icon: UserCog,   text: "Dedicated account manager"   },
+  { icon: Clock, text: "7–14 day avg. time-to-fill" },
+  { icon: BadgeCheck, text: "Replacement guarantee" },
+  { icon: UserCog, text: "Dedicated account manager" },
 ];
 
-// Animation variants
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
-};
-const fadeUp = {
-  hidden: { opacity: 0, y: 28, scale: 0.97 },
-  show:   { opacity: 1, y: 0, scale: 1, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
-};
-
-export default function RecruitmentProcessSection() {
-  const navigate = useNavigate();
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const lineScaleX = useTransform(scrollYProgress, [0.1, 0.55], [0, 1]);
+// ─── Step item component ───
+function StepItem({ step, dark, index }) {
+  const Icon = step.icon;
+  const accent = dark ? BRAND.gold : BRAND.navy;
 
   return (
-    <section ref={sectionRef} className="relative py-20 sm:py-28 bg-[#f3f5fb] overflow-hidden">
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-30px" }}
+      transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      className="flex-1 min-w-0"
+    >
+      <div className="flex items-center gap-2.5 mb-2 sm:mb-3">
+        <Icon size={17} strokeWidth={1.8} style={{ color: accent }} className="flex-shrink-0" />
+        <span
+          className="text-[10px] sm:text-[11px] font-bold tracking-wider"
+          style={{ color: dark ? "rgba(255,255,255,0.4)" : "rgba(13,42,86,0.4)" }}
+        >
+          {step.code}
+        </span>
+      </div>
+      <h3
+        className={`font-bold text-sm sm:text-[15.5px] mb-1 sm:mb-1.5 leading-snug ${
+          dark ? "text-white" : "text-gray-900"
+        }`}
+      >
+        {step.title}
+      </h3>
+      <p
+        className={`text-xs sm:text-[13px] leading-relaxed ${
+          dark ? "text-white/60" : "text-gray-500"
+        }`}
+      >
+        {step.description}
+      </p>
+    </motion.div>
+  );
+}
 
-      {/* Background dot grid */}
-      <div className="pointer-events-none absolute inset-0 opacity-[0.025] bg-[radial-gradient(circle,#154895_1px,transparent_1px)] bg-[size:32px_32px]" />
+// ─── Phase band component ───
+function PhaseBand({ numeral, label, name, steps, dark }) {
+  return (
+    <div
+      className="rounded-2xl sm:rounded-[22px] p-5 sm:p-8 lg:p-10"
+      style={{ background: dark ? BRAND.navyDark : "rgba(13,42,86,0.035)" }}
+    >
+      <div className="flex flex-col lg:flex-row lg:items-start gap-5 sm:gap-6 lg:gap-10">
+        {/* Phase marker */}
+        <div className="flex lg:flex-col items-center lg:items-start gap-3 lg:gap-1 lg:w-[150px] flex-shrink-0 pb-3 lg:pb-0 border-b lg:border-b-0 border-current/10">
+          <span
+            className="font-black leading-none text-3xl sm:text-4xl lg:text-[48px]"
+            style={{
+              fontFamily: "'Playfair Display', Georgia, serif",
+              color: dark ? BRAND.gold : BRAND.navy,
+              opacity: dark ? 0.95 : 0.85,
+            }}
+          >
+            {numeral}
+          </span>
+          <div>
+            <p
+              className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-widest ${
+                dark ? "text-white/45" : "text-gray-400"
+              }`}
+            >
+              {label}
+            </p>
+            <p
+              className={`text-xs sm:text-[14px] font-bold ${
+                dark ? "text-white" : "text-gray-900"
+              }`}
+            >
+              {name}
+            </p>
+          </div>
+        </div>
 
-      {/* Ambient glows */}
-      <div className="pointer-events-none absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(21,72,149,0.07)_0%,transparent_70%)]" />
-      <div className="pointer-events-none absolute -bottom-24 -right-24 w-[360px] h-[360px] rounded-full bg-[radial-gradient(circle,rgba(201,144,42,0.07)_0%,transparent_70%)]" />
+        {/* Steps Grid */}
+        <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-6 pt-1">
+          {steps.map((step, i) => (
+            <StepItem key={step.code} step={step} dark={dark} index={i} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
-      <Container className="relative z-10">
+// ─── Main Section ───
+export default function RecruitmentProcessSection() {
+  const navigate = useNavigate();
+  const groundwork = STEPS.filter((s) => s.phase === "groundwork");
+  const outcome = STEPS.filter((s) => s.phase === "outcome");
 
+  return (
+    <section className="relative py-12 sm:py-20 lg:py-28 bg-white">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+      `}</style>
+
+      <Container className="relative z-10 px-4 sm:px-6 lg:px-8">
         <SectionHeading
           tag="How We Work"
-          title={<>Our Recruitment <span className="text-[#154895]">Process</span></>}
-          subtitle="A proven, transparent 6-step process engineered for speed, quality, and lasting results — from first brief to successful placement."
+          title={
+            <>
+              Two phases, <span style={{ color: BRAND.royal }}>one process</span>
+            </>
+          }
+          subtitle="From the first consultation to the follow-up call, every hire moves through the same six steps."
         />
 
-        {/* ── Process steps ── */}
-        <div className="relative mt-16 sm:mt-20">
-
-          {/* Scroll-driven connector line (desktop only) */}
-          <div className="hidden lg:block absolute top-[52px] left-[8%] right-[8%] h-px overflow-hidden">
-            <div className="absolute inset-0 bg-[#154895]/10" />
-            <motion.div
-              style={{ scaleX: lineScaleX }}
-              className="absolute inset-0 bg-gradient-to-r from-[#154895]/0 via-[#154895]/50 to-[#154895]/0 origin-left"
+        <div className="mt-8 sm:mt-14 flex flex-col gap-4 sm:gap-5">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <PhaseBand
+              numeral="01"
+              label="Phase 1"
+              name="Groundwork"
+              steps={groundwork}
+              dark={false}
             />
-          </div>
+          </motion.div>
 
           <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-60px" }}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-10 sm:gap-6 lg:gap-3"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            {STEPS.map((step, i) => {
-              const Icon = step.icon;
-              const isLast = i === STEPS.length - 1;
-              return (
-                <motion.div
-                  key={step.step}
-                  variants={fadeUp}
-                  className="flex flex-col items-center text-center group"
-                >
-                  {/* Icon circle */}
-                  <div className="relative mb-4 sm:mb-5">
-                    <motion.div
-                      whileHover={{ scale: 1.12, rotate: -6 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                      className="w-[88px] h-[88px] bg-white rounded-[20px] border border-[#154895]/12 shadow-[0_4px_18px_rgba(13,43,110,0.08)] flex flex-col items-center justify-center relative overflow-hidden group-hover:border-[#154895]/30 group-hover:shadow-[0_10px_32px_rgba(13,43,110,0.16)] transition-shadow transition-[border-color] duration-300"
-                    >
-                      {/* Fill wash on hover via Tailwind Class */}
-                      <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-br transition-opacity duration-350 ${step.bgClass}`} />
-                      
-                      {/* Top accent bar via Tailwind Class */}
-                      <span className={`absolute top-0 left-0 right-0 h-[3px] rounded-t-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${step.barColor}`} />
-                      
-                      <Icon
-                        size={22}
-                        strokeWidth={1.8}
-                        className="text-[#154895] group-hover:text-white relative z-10 transition-colors duration-300 mb-1"
-                      />
-                      <span className="text-[10px] font-black text-[#c0c8d8] group-hover:text-white/60 relative z-10 transition-colors duration-300 tracking-wider">
-                        {step.step}
-                      </span>
-                    </motion.div>
-
-                    {/* Connector arrow dot (not on last) */}
-                    {!isLast && (
-                      <div className="hidden lg:flex absolute -right-[7px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-[#154895]/25 items-center justify-center z-10">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#154895]/40" />
-                      </div>
-                    )}
-                  </div>
-
-                  <h3 className="text-[13px] sm:text-[14px] font-bold text-[#0f1e3c] mb-1.5 group-hover:text-[#154895] transition-colors duration-250 leading-tight px-1">
-                    {step.title}
-                  </h3>
-                  <p className="text-[11.5px] text-[#8a96ad] leading-[1.6] max-w-[160px] sm:max-w-none">
-                    {step.description}
-                  </p>
-                </motion.div>
-              );
-            })}
+            <PhaseBand
+              numeral="02"
+              label="Phase 2"
+              name="Client-facing"
+              steps={outcome}
+              dark={true}
+            />
           </motion.div>
         </div>
 
-        {/* ── Bottom guarantee strip ── */}
+        {/* Guarantees Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 sm:mt-20"
+          transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 sm:mt-8 rounded-2xl sm:rounded-[18px] p-5 sm:px-8 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6"
+          style={{ border: "1px solid rgba(13,42,86,0.12)" }}
         >
-          <div className="bg-white border border-[#154895]/10 rounded-2xl overflow-hidden shadow-[0_2px_16px_rgba(13,43,110,0.06)]">
-
-            {/* Top accent */}
-            <div className="h-[3px] bg-gradient-to-r from-[#154895] via-[#1e5cbf] to-[#0d3270]" />
-
-            <div className="px-6 py-6 sm:px-8 sm:py-7 flex flex-col md:flex-row items-center justify-between gap-6">
-
-              {/* Left label */}
-              <div className="flex items-center gap-3 text-center md:text-left flex-col sm:flex-row md:flex-row">
-                <div className="w-10 h-10 rounded-xl bg-[#154895]/8 flex items-center justify-center flex-shrink-0">
-                  <Clock size={17} strokeWidth={1.8} className="text-[#154895]" />
-                </div>
-                <div>
-                  <p className="text-[11px] text-[#8a96ad] uppercase tracking-[0.1em] font-medium mb-0.5">Average time-to-fill</p>
-                  <p className="text-[20px] font-black text-[#154895] leading-none">7–14 <span className="text-[14px] font-semibold text-[#5a6a8a]">business days</span></p>
-                </div>
-              </div>
-
-              {/* Divider */}
-              <div className="hidden md:block w-px h-12 bg-[#154895]/10" />
-
-              {/* Guarantees */}
-              <div className="flex flex-wrap justify-center md:justify-end gap-x-5 gap-y-3">
-                {GUARANTEES.map(({ icon: Icon, text }) => (
-                  <div key={text} className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#154895]/8 flex items-center justify-center flex-shrink-0">
-                      <Icon size={12} strokeWidth={2} className="text-[#154895]" />
-                    </div>
-                    <span className="text-[12px] sm:text-[12.5px] font-medium text-[#5a6a8a] whitespace-nowrap">{text}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* CTA button (Always visible on mobile now) */}
-              <div className="hidden md:block w-px h-12 bg-[#154895]/10" />
-              <motion.button
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="group flex items-center justify-center gap-2 bg-[#154895] text-white text-[13px] font-bold px-6 py-3 rounded-xl shadow-[0_4px_16px_rgba(21,72,149,0.28)] hover:shadow-[0_8px_24px_rgba(21,72,149,0.38)] transition-shadow duration-300 w-full sm:w-auto flex-shrink-0"
-                onClick={() => navigate("/contact")}
+          <div className="flex items-center gap-4 text-center md:text-left">
+            <div>
+              <p
+                className="font-black text-xl sm:text-[22px] leading-none"
+                style={{
+                  color: BRAND.navy,
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                }}
               >
-                Start Hiring
-                <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-              </motion.button>
+                7–14 days
+              </p>
+              <p className="text-xs sm:text-[12.5px] text-gray-500 mt-1">
+                Average time from first brief to signed offer
+              </p>
             </div>
           </div>
-        </motion.div>
 
+          <div className="hidden md:block w-px h-10 bg-gray-200" />
+
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2.5">
+            {GUARANTEES.map(({ icon: Icon, text }) => (
+              <div key={text} className="flex items-center gap-2">
+                <Icon
+                  size={14}
+                  strokeWidth={2}
+                  style={{ color: BRAND.royal }}
+                  className="flex-shrink-0"
+                />
+                <span className="text-xs sm:text-[12.5px] text-gray-700 font-medium whitespace-nowrap">
+                  {text}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block w-px h-10 bg-gray-200" />
+
+          <motion.button
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => navigate("/contact")}
+            className="group flex items-center justify-center gap-2 text-xs sm:text-[13px] font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl transition-colors duration-200 w-full md:w-auto flex-shrink-0"
+            style={{ background: BRAND.navy, color: "#fff" }}
+          >
+            Start hiring
+            <ArrowRight
+              size={15}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </motion.button>
+        </motion.div>
       </Container>
     </section>
   );
